@@ -1,10 +1,10 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once dirname(__DIR__, 2) . '/includes/auth.php';
 requireLogin();
 
 $pdo = getDb();
 if (!$pdo) {
-    header('Location: login.php');
+    header('Location: ' . url('login/'));
     exit;
 }
 
@@ -263,7 +263,7 @@ try {
 $pageTitle = 'Verifikasi Query SQL (Q1–Q20)';
 $pageSubtitle = 'Pengujian langsung perintah SQL praktikum beserta skenario konkurensi dan hak akses';
 $activeNav = 'praktikum';
-require_once __DIR__ . '/includes/header.php';
+require_once dirname(__DIR__, 2) . '/includes/header.php';
 ?>
 
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -275,7 +275,7 @@ require_once __DIR__ . '/includes/header.php';
         </div>
         <div class="divide-y divide-slate-100 max-h-[540px] overflow-y-auto text-xs">
             <?php foreach ($queries as $key => $item): ?>
-                <a href="praktikum_sql.php?qkey=<?= urlencode($key) ?>"
+                <a href="<?= url('admin/query/') ?>?qkey=<?= urlencode($key) ?>"
                    class="block px-4 py-2.5 transition <?= $selectedKey === $key ? 'bg-blue-50/80 text-blue-700 font-semibold border-l-2 border-l-blue-600' : 'bg-white text-slate-700 hover:bg-slate-50' ?>">
                     <div class="flex items-center justify-between">
                         <span class="font-mono-code font-bold"><?= e($key) ?></span>
@@ -399,4 +399,4 @@ SELECT * FROM vw_rekap_peminjaman LIMIT 5;
     </div>
 </div>
 
-<?php require_once __DIR__ . '/includes/footer.php'; ?>
+<?php require_once dirname(__DIR__, 2) . '/includes/footer.php'; ?>

@@ -1,10 +1,10 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once dirname(__DIR__, 2) . '/includes/auth.php';
 requireLogin();
 
 $pdo = getDb();
 if (!$pdo) {
-    header('Location: login.php');
+    header('Location: ' . url('login/'));
     exit;
 }
 
@@ -134,11 +134,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $noInventaris = $_POST['no_inventaris'];
 
             $pdo->beginTransaction();
-            $stCek = $pdo->prepare('SELECT tgl_kembali FROM detail_pinjam WHERE id_pinjam = ? AND no_inventaris = ?');
+            $stCek = $pdo->prepare('SELECT * FROM detail_pinjam WHERE id_pinjam = ? AND no_inventaris = ?');
             $stCek->execute([$idPinjam, $noInventaris]);
             $rowDetail = $stCek->fetch();
 
+            $hasTrigger = (bool) $pdo->query("SHOW TRIGGERS WHERE `Table` = 'detail_pinjam' AND `Event` = 'DELETE'")->fetch();
+
             $pdo->prepare('DELETE FROM detail_pinjam WHERE id_pinjam = ? AND no_inventaris = ?')->execute([$idPinjam, $noInventaris]);
+
+            // Fallback otomatis bila dijalankan di Shared Hosting yang membatasi CREATE TRIGGER (#1419)
+            if (!$hasTrigger && $rowDetail) {
+                $stArsip = $pdo->prepare('
+                    INSERT INTO arsip_detail_pinjam (id_pinjam, no_inventaris, tgl_kembali, kondisi_kembali, denda, waktu_hapus, dihapus_oleh)
+                    VALUES (?, ?, ?, ?, ?, NOW(), CURRENT_USER())
+                ');
+                $stArsip->execute([
+                    $rowDetail['id_pinjam'],
+                    $rowDetail['no_inventaris'],
+                    $rowDetail['tgl_kembali'],
+                    $rowDetail['kondisi_kembali'],
+                    $rowDetail['denda'],
+                ]);
+            }
 
             if ($rowDetail && $rowDetail['tgl_kembali'] === null) {
                 $pdo->prepare("UPDATE eksemplar SET status_eksemplar = 'tersedia' WHERE no_inventaris = ?")->execute([$noInventaris]);
@@ -154,7 +171,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         setFlash('error', $e->getMessage());
     }
 
-    header('Location: peminjaman.php');
+    header('Location: ' . url('admin/sirkulasi/'));
     exit;
 }
 
@@ -216,7 +233,7 @@ $daftarSirkulasi = $stTrx->fetchAll();
 $pageTitle = 'Layanan Sirkulasi';
 $pageSubtitle = 'Pencatatan transaksi peminjaman baru, pengembalian koleksi, dan perhitungan denda';
 $activeNav = 'peminjaman';
-require_once __DIR__ . '/includes/header.php';
+require_once dirname(__DIR__, 2) . '/includes/header.php';
 ?>
 
 <!-- Formulir Pencatatan Peminjaman Baru -->
@@ -301,7 +318,7 @@ require_once __DIR__ . '/includes/header.php';
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
             <?php foreach (['' => 'Seluruh Status', 'dipinjam' => 'Sedang Dipinjam', 'terlambat' => 'Melewati Tenggat', 'dikembalikan' => 'Telah Kembali'] as $stKey => $stLabel): ?>
-                <a href="peminjaman.php<?= $stKey ? '?status=' . $stKey : '' ?>"
+                <a href="<?= url('admin/sirkulasi/') ?><?= $stKey ? '?status=' . $stKey : '' ?>"
                    class="inst-btn text-xs py-1 px-2.5 <?= $filterStatus === $stKey ? 'inst-btn-primary' : 'inst-btn-outline' ?>">
                     <?= e($stLabel) ?>
                 </a>
@@ -398,4 +415,4 @@ require_once __DIR__ . '/includes/header.php';
     </div>
 </div>
 
-<?php require_once __DIR__ . '/includes/footer.php'; ?>
+<?php require_once dirname(__DIR__, 2) . '/includes/footer.php'; ?>

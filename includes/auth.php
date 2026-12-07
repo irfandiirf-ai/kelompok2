@@ -1,6 +1,6 @@
 <?php
 /**
- * Helper Otentikasi, Session, Flash Message, dan Format Tampilan
+ * Helper Inti: Session, Otentikasi (Petugas & Anggota), URL Builder, Flash, & Format
  */
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -12,6 +12,48 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once __DIR__ . '/../config/database.php';
+
+if (!defined('APP_ROOT')) {
+    define('APP_ROOT', dirname(__DIR__));
+}
+
+/**
+ * BASE_PATH: awalan URL aplikasi.
+ * - Laragon virtual host (http://sbd-kelompok2.test)   => ''
+ * - Subfolder (http://localhost/sbd-kelompok2)          => '/sbd-kelompok2'
+ * Dapat dipaksa lewat APP_BASE_PATH pada berkas .env.
+ */
+if (!defined('BASE_PATH')) {
+    $basePath = '';
+    if (defined('APP_BASE_PATH') && APP_BASE_PATH !== '') {
+        $basePath = '/' . trim(APP_BASE_PATH, '/');
+    } else {
+        $rootReal = realpath(APP_ROOT);
+        $docReal  = !empty($_SERVER['DOCUMENT_ROOT']) ? realpath($_SERVER['DOCUMENT_ROOT']) : false;
+        if ($rootReal && $docReal) {
+            $rootNorm = rtrim(str_replace('\\', '/', $rootReal), '/');
+            $docNorm  = rtrim(str_replace('\\', '/', $docReal), '/');
+            if (stripos($rootNorm, $docNorm) === 0) {
+                $basePath = substr($rootNorm, strlen($docNorm));
+            }
+        }
+    }
+    define('BASE_PATH', rtrim($basePath, '/'));
+}
+
+/**
+ * Membangun URL absolut dari root aplikasi, contoh: url('admin/buku/') => /admin/buku/
+ */
+function url(string $path = ''): string
+{
+    return BASE_PATH . '/' . ltrim($path, '/');
+}
+
+function redirectTo(string $path): never
+{
+    header('Location: ' . url($path));
+    exit;
+}
 
 function setFlash(string $type, string $message): void
 {
@@ -31,6 +73,7 @@ function getFlash(): ?array
     return $flash;
 }
 
+/* --- Session Petugas / Admin --- */
 function isLoggedIn(): bool
 {
     return isset($_SESSION['petugas']) && is_array($_SESSION['petugas']);
@@ -44,9 +87,55 @@ function currentUser(): ?array
 function requireLogin(): void
 {
     if (!isLoggedIn()) {
-        header('Location: login.php');
+        header('Location: ' . url('login/') . '?role=admin');
         exit;
     }
+}
+
+/* --- Session Anggota / Pengunjung Peminjam --- */
+function isMemberLoggedIn(): bool
+{
+    return isset($_SESSION['anggota']) && is_array($_SESSION['anggota']);
+}
+
+function currentMember(): ?array
+{
+    return $_SESSION['anggota'] ?? null;
+}
+
+function requireMemberLogin(?string $redirectAfter = null): void
+{
+    if (!isMemberLoggedIn()) {
+        if ($redirectAfter) {
+            $_SESSION['redirect_after_login'] = $redirectAfter;
+        }
+        setFlash('info', 'Silakan masuk atau daftar akun anggota terlebih dahulu untuk meminjam koleksi.');
+        header('Location: ' . url('login/'));
+        exit;
+    }
+}
+
+/**
+ * Generate ID Anggota otomatis berikutnya (misal AGT009, AGT010, dst.)
+ */
+function generateNextIdAnggota(PDO $pdo): string
+{
+    $last = $pdo->query("SELECT MAX(id_anggota) FROM anggota WHERE id_anggota LIKE 'AGT%'")->fetchColumn();
+    $num = $last ? ((int) substr($last, 3)) + 1 : 1;
+    return 'AGT' . str_pad((string) $num, 3, '0', STR_PAD_LEFT);
+}
+
+/**
+ * Generate ID Peminjaman otomatis berikutnya (misal PJM2026013, dst.)
+ */
+function generateNextIdPinjam(PDO $pdo): string
+{
+    $prefix = 'PJM' . date('Y');
+    $st = $pdo->prepare('SELECT MAX(id_pinjam) FROM peminjaman WHERE id_pinjam LIKE ?');
+    $st->execute([$prefix . '%']);
+    $last = $st->fetchColumn();
+    $num = $last ? ((int) substr($last, 7)) + 1 : 1;
+    return $prefix . str_pad((string) $num, 3, '0', STR_PAD_LEFT);
 }
 
 function formatRupiah(float|int|string|null $nominal): string

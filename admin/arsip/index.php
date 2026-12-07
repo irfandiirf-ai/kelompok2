@@ -1,10 +1,10 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once dirname(__DIR__, 2) . '/includes/auth.php';
 requireLogin();
 
 $pdo = getDb();
 if (!$pdo) {
-    header('Location: login.php');
+    header('Location: ' . url('login/'));
     exit;
 }
 
@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } catch (PDOException $e) {
         setFlash('error', 'Penambahan jadwal ditolak oleh basis data: ' . $e->getMessage());
     }
-    header('Location: arsip.php');
+    header('Location: ' . url('admin/arsip/'));
     exit;
 }
 
@@ -44,7 +44,7 @@ $jadwalRows = $pdo->query('
 $pageTitle = 'Arsip Trigger & Jadwal Piket';
 $pageSubtitle = 'Rekaman audit penghapusan otomatis (Trigger AFTER DELETE) dan jadwal piket cabang';
 $activeNav = 'arsip';
-require_once __DIR__ . '/includes/header.php';
+require_once dirname(__DIR__, 2) . '/includes/header.php';
 ?>
 
 <!-- Buku Arsip Trigger -->
@@ -54,7 +54,7 @@ require_once __DIR__ . '/includes/header.php';
             <h3 class="font-serif-inst text-sm font-bold text-[#0b2545]">Log Audit Arsip Penghapusan Rincian Pinjam (<code class="font-mono-code">arsip_detail_pinjam</code>)</h3>
             <p class="text-xs text-slate-500">Terisi otomatis melalui objek <code class="font-mono-code">TRIGGER trg_after_delete_detail_pinjam</code> setiap kali baris rincian sirkulasi dihapus</p>
         </div>
-        <a href="peminjaman.php" class="inst-btn inst-btn-outline text-xs py-1 px-3">
+        <a href="<?= url('admin/sirkulasi/') ?>" class="inst-btn inst-btn-outline text-xs py-1 px-3">
             Buka Register Sirkulasi
         </a>
     </div>
@@ -189,4 +189,4 @@ require_once __DIR__ . '/includes/header.php';
     </div>
 </div>
 
-<?php require_once __DIR__ . '/includes/footer.php'; ?>
+<?php require_once dirname(__DIR__, 2) . '/includes/footer.php'; ?>

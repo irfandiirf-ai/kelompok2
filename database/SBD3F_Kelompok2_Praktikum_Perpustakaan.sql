@@ -53,6 +53,7 @@ CREATE TABLE anggota (
     id_anggota       VARCHAR(12)  NOT NULL,
     nama_anggota     VARCHAR(100) NOT NULL,
     email            VARCHAR(100) NOT NULL,
+    password_hash    VARCHAR(255) NOT NULL,
     jenis_anggota    ENUM('mahasiswa', 'dosen', 'tendik', 'alumni', 'tamu') NOT NULL,
     kd_fakultas      VARCHAR(10)  NOT NULL,
     alamat           VARCHAR(200) NULL,
@@ -217,16 +218,16 @@ INSERT INTO tarif_denda (jenis_anggota, tarif_per_hari, masa_pinjam_hari, maks_d
 ('alumni',    3000.00,  7,  75000.00),
 ('tamu',      5000.00,  3, 100000.00);
 
--- Insert multi-baris anggota (8 baris; AGT008 belum pernah meminjam untuk uji LEFT JOIN)
-INSERT INTO anggota (id_anggota, nama_anggota, email, no_telepon, jenis_anggota, kd_fakultas, alamat, tgl_daftar, id_perekomendasi) VALUES
-('AGT001', 'Raka Pratama Putra',    'raka.pratama@simulasi.ac.id',   '081200010001', 'dosen',     'FTII',  'Jl. Tanah Merdeka No. 10, Jakarta Timur', '2024-02-10', NULL),
-('AGT002', 'Nadia Kusuma Wardhani', 'nadia.kusuma@simulasi.ac.id',   '081200010002', 'mahasiswa', 'FTII',  'Jl. Raya Bogor KM 22, Jakarta Timur',     '2025-09-01', 'AGT001'),
-('AGT003', 'Bagas Adi Saputra',     'bagas.saputra@simulasi.ac.id',  '081200010003', 'mahasiswa', 'FEB',   'Jl. Condet Raya No. 45, Jakarta Timur',   '2025-09-03', 'AGT001'),
-('AGT004', 'Siti Rahmawati',        'siti.rahmawati@simulasi.ac.id', '081200010004', 'tendik',    'FKIP',  'Jl. Pasar Rebo No. 18, Jakarta Timur',    '2024-06-15', NULL),
-('AGT005', 'Dimas Arya Wibowo',     'dimas.wibowo@simulasi.ac.id',   '081200010005', 'mahasiswa', 'FTII',  'Jl. Kalisari No. 77, Jakarta Timur',      '2025-09-10', 'AGT002'),
-('AGT006', 'Aulia Fitriani',        'aulia.fitriani@simulasi.ac.id', NULL,           'alumni',    'FFS',   NULL,                                      '2025-01-20', 'AGT004'),
-('AGT007', 'Hendra Gunawan',        'hendra.gunawan@simulasi.ac.id', '081200010007', 'tamu',      'UMUM',  'Jl. Margonda Raya No. 88, Depok',         '2026-01-12', NULL),
-('AGT008', 'Larasati Maharani',     'larasati.m@simulasi.ac.id',     NULL,           'mahasiswa', 'FK',    'Jl. Cijantung No. 12, Jakarta Timur',     '2026-09-05', 'AGT002');
+-- Insert multi-baris anggota (8 baris; password default akun anggota uji: anggota123; AGT008 belum pernah meminjam untuk uji LEFT JOIN)
+INSERT INTO anggota (id_anggota, nama_anggota, email, password_hash, no_telepon, jenis_anggota, kd_fakultas, alamat, tgl_daftar, id_perekomendasi) VALUES
+('AGT001', 'Raka Pratama Putra',    'raka.pratama@simulasi.ac.id',   '$2y$10$M6lpSA8vIPgKqh2gSccWQeMJbNDLJb5jw2OdOHg1Yp3vNmw3zC3ru', '081200010001', 'dosen',     'FTII',  'Jl. Tanah Merdeka No. 10, Jakarta Timur', '2024-02-10', NULL),
+('AGT002', 'Nadia Kusuma Wardhani', 'nadia.kusuma@simulasi.ac.id',   '$2y$10$M6lpSA8vIPgKqh2gSccWQeMJbNDLJb5jw2OdOHg1Yp3vNmw3zC3ru', '081200010002', 'mahasiswa', 'FTII',  'Jl. Raya Bogor KM 22, Jakarta Timur',     '2025-09-01', 'AGT001'),
+('AGT003', 'Bagas Adi Saputra',     'bagas.saputra@simulasi.ac.id',  '$2y$10$M6lpSA8vIPgKqh2gSccWQeMJbNDLJb5jw2OdOHg1Yp3vNmw3zC3ru', '081200010003', 'mahasiswa', 'FEB',   'Jl. Condet Raya No. 45, Jakarta Timur',   '2025-09-03', 'AGT001'),
+('AGT004', 'Siti Rahmawati',        'siti.rahmawati@simulasi.ac.id', '$2y$10$M6lpSA8vIPgKqh2gSccWQeMJbNDLJb5jw2OdOHg1Yp3vNmw3zC3ru', '081200010004', 'tendik',    'FKIP',  'Jl. Pasar Rebo No. 18, Jakarta Timur',    '2024-06-15', NULL),
+('AGT005', 'Dimas Arya Wibowo',     'dimas.wibowo@simulasi.ac.id',   '$2y$10$M6lpSA8vIPgKqh2gSccWQeMJbNDLJb5jw2OdOHg1Yp3vNmw3zC3ru', '081200010005', 'mahasiswa', 'FTII',  'Jl. Kalisari No. 77, Jakarta Timur',      '2025-09-10', 'AGT002'),
+('AGT006', 'Aulia Fitriani',        'aulia.fitriani@simulasi.ac.id', '$2y$10$M6lpSA8vIPgKqh2gSccWQeMJbNDLJb5jw2OdOHg1Yp3vNmw3zC3ru', NULL,           'alumni',    'FFS',   NULL,                                      '2025-01-20', 'AGT004'),
+('AGT007', 'Hendra Gunawan',        'hendra.gunawan@simulasi.ac.id', '$2y$10$M6lpSA8vIPgKqh2gSccWQeMJbNDLJb5jw2OdOHg1Yp3vNmw3zC3ru', '081200010007', 'tamu',      'UMUM',  'Jl. Margonda Raya No. 88, Depok',         '2026-01-12', NULL),
+('AGT008', 'Larasati Maharani',     'larasati.m@simulasi.ac.id',     '$2y$10$M6lpSA8vIPgKqh2gSccWQeMJbNDLJb5jw2OdOHg1Yp3vNmw3zC3ru', NULL,           'mahasiswa', 'FK',    'Jl. Cijantung No. 12, Jakarta Timur',     '2026-09-05', 'AGT002');
 
 -- Insert multi-baris buku (8 baris tersebar di 5 kategori; BK008 belum punya eksemplar/pinjaman untuk uji OUTER JOIN)
 INSERT INTO buku (kd_buku, isbn, judul, penulis, kd_kategori, penerbit, tahun_terbit) VALUES

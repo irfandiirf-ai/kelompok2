@@ -1,10 +1,10 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once dirname(__DIR__, 2) . '/includes/auth.php';
 requireLogin();
 
 $pdo = getDb();
 if (!$pdo) {
-    header('Location: login.php');
+    header('Location: ' . url('login/'));
     exit;
 }
 
@@ -12,14 +12,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
     try {
         if ($action === 'add_anggota') {
+            $rawPass = trim($_POST['password_anggota'] ?? '') !== '' ? trim($_POST['password_anggota']) : 'anggota123';
             $stmt = $pdo->prepare('
-                INSERT INTO anggota (id_anggota, nama_anggota, email, no_telepon, jenis_anggota, kd_fakultas, alamat, tgl_daftar, id_perekomendasi)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO anggota (id_anggota, nama_anggota, email, password_hash, no_telepon, jenis_anggota, kd_fakultas, alamat, tgl_daftar, id_perekomendasi)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ');
             $stmt->execute([
                 strtoupper(trim($_POST['id_anggota'])),
                 trim($_POST['nama_anggota']),
                 trim($_POST['email']),
+                password_hash($rawPass, PASSWORD_BCRYPT),
                 trim($_POST['no_telepon']) !== '' ? trim($_POST['no_telepon']) : null,
                 $_POST['jenis_anggota'],
                 strtoupper(trim($_POST['kd_fakultas'])),
@@ -27,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_POST['tgl_daftar'],
                 ($_POST['id_perekomendasi'] ?? '') !== '' ? $_POST['id_perekomendasi'] : null,
             ]);
-            setFlash('success', 'Data pemustaka baru berhasil didaftarkan.');
+            setFlash('success', 'Data pemustaka baru berhasil didaftarkan (Password awal: ' . $rawPass . ').');
         } elseif ($action === 'edit_anggota') {
             $stmt = $pdo->prepare('
                 UPDATE anggota
@@ -66,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } catch (PDOException $e) {
         setFlash('error', 'Pemrosesan data ditolak oleh basis data: ' . $e->getMessage());
     }
-    header('Location: anggota.php');
+    header('Location: ' . url('admin/anggota/'));
     exit;
 }
 
@@ -94,7 +96,7 @@ if (isset($_GET['edit'])) {
 $pageTitle = 'Keanggotaan & Tarif';
 $pageSubtitle = 'Pengelolaan data anggota perpustakaan serta aturan masa pinjam dan tarif denda';
 $activeNav = 'anggota';
-require_once __DIR__ . '/includes/header.php';
+require_once dirname(__DIR__, 2) . '/includes/header.php';
 ?>
 
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -105,7 +107,7 @@ require_once __DIR__ . '/includes/header.php';
                 <?= $editAnggota ? 'Pembaruan Biodata Pemustaka (' . e($editAnggota['id_anggota']) . ')' : 'Formulir Pendaftaran Anggota Perpustakaan' ?>
             </h3>
             <?php if ($editAnggota): ?>
-                <a href="anggota.php" class="text-xs font-semibold text-[#9b2c2c] hover:underline">Batalkan Perubahan</a>
+                <a href="<?= url('admin/anggota/') ?>" class="text-xs font-semibold text-[#9b2c2c] hover:underline">Batalkan Perubahan</a>
             <?php endif; ?>
         </div>
         <form method="post" class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -276,7 +278,7 @@ require_once __DIR__ . '/includes/header.php';
                             <?php endif; ?>
                         </td>
                         <td class="text-right whitespace-nowrap space-x-1">
-                            <a href="anggota.php?edit=<?= urlencode($ag['id_anggota']) ?>" class="inst-btn inst-btn-outline text-xs py-1 px-2.5">Ubah</a>
+                            <a href="<?= url('admin/anggota/') ?>?edit=<?= urlencode($ag['id_anggota']) ?>" class="inst-btn inst-btn-outline text-xs py-1 px-2.5">Ubah</a>
                             <form method="post" class="inline" onsubmit="return confirm('Hapus keanggotaan <?= e($ag['id_anggota']) ?>?');">
                                 <input type="hidden" name="action" value="delete_anggota">
                                 <input type="hidden" name="id_anggota" value="<?= e($ag['id_anggota']) ?>">
@@ -290,4 +292,4 @@ require_once __DIR__ . '/includes/header.php';
     </div>
 </div>
 
-<?php require_once __DIR__ . '/includes/footer.php'; ?>
+<?php require_once dirname(__DIR__, 2) . '/includes/footer.php'; ?>

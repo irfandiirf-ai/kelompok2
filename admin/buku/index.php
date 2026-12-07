@@ -1,10 +1,10 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once dirname(__DIR__, 2) . '/includes/auth.php';
 requireLogin();
 
 $pdo = getDb();
 if (!$pdo) {
-    header('Location: login.php');
+    header('Location: ' . url('login/'));
     exit;
 }
 
@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } catch (PDOException $e) {
         setFlash('error', 'Operasi ditolak oleh aturan integritas referensial basis data: ' . $e->getMessage());
     }
-    header('Location: buku.php');
+    header('Location: ' . url('admin/buku/'));
     exit;
 }
 
@@ -120,7 +120,7 @@ if (isset($_GET['edit_buku'])) {
 $pageTitle = 'Katalog & Eksemplar';
 $pageSubtitle = 'Pengelolaan daftar judul buku dan nomor inventaris eksemplar per cabang fakultas';
 $activeNav = 'buku';
-require_once __DIR__ . '/includes/header.php';
+require_once dirname(__DIR__, 2) . '/includes/header.php';
 ?>
 
 <!-- Formulir Pengolahan Bibliografi & Inventaris -->
@@ -132,7 +132,7 @@ require_once __DIR__ . '/includes/header.php';
                 <?= $editBuku ? 'Pembaruan Entri Bibliografi (' . e($editBuku['kd_buku']) . ')' : 'Pendaftaran Judul Monograf / Buku Baru' ?>
             </h3>
             <?php if ($editBuku): ?>
-                <a href="buku.php" class="text-xs font-semibold text-[#9b2c2c] hover:underline">Batalkan Perubahan</a>
+                <a href="<?= url('admin/buku/') ?>" class="text-xs font-semibold text-[#9b2c2c] hover:underline">Batalkan Perubahan</a>
             <?php endif; ?>
         </div>
         <form method="post" class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -255,7 +255,7 @@ require_once __DIR__ . '/includes/header.php';
             </select>
             <button type="submit" class="inst-btn inst-btn-primary text-xs py-1.5 px-3">Saring</button>
             <?php if ($q !== '' || $kat !== ''): ?>
-                <a href="buku.php" class="inst-btn inst-btn-outline text-xs py-1.5 px-3">Atur Ulang</a>
+                <a href="<?= url('admin/buku/') ?>" class="inst-btn inst-btn-outline text-xs py-1.5 px-3">Atur Ulang</a>
             <?php endif; ?>
         </form>
     </div>
@@ -292,7 +292,7 @@ require_once __DIR__ . '/includes/header.php';
                             <?php endif; ?>
                         </td>
                         <td class="text-right whitespace-nowrap space-x-1">
-                            <a href="buku.php?edit_buku=<?= urlencode($b['kd_buku']) ?>" class="inst-btn inst-btn-outline text-xs py-1 px-2.5">Ubah</a>
+                            <a href="<?= url('admin/buku/') ?>?edit_buku=<?= urlencode($b['kd_buku']) ?>" class="inst-btn inst-btn-outline text-xs py-1 px-2.5">Ubah</a>
                             <form method="post" class="inline" onsubmit="return confirm('Hapus judul buku <?= e($b['kd_buku']) ?> dari katalog?');">
                                 <input type="hidden" name="action" value="delete_buku">
                                 <input type="hidden" name="kd_buku" value="<?= e($b['kd_buku']) ?>">
@@ -368,4 +368,4 @@ require_once __DIR__ . '/includes/header.php';
     </div>
 </div>
 
-<?php require_once __DIR__ . '/includes/footer.php'; ?>
+<?php require_once dirname(__DIR__, 2) . '/includes/footer.php'; ?>

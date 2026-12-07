@@ -1,17 +1,90 @@
 <?php
 /**
  * Konfigurasi Koneksi Database MySQL (PDO)
- * Kelompok 2 - Sistem Informasi Perpustakaan (praktikum_sbd_kel2)
+ * Membaca pengaturan secara otomatis dari berkas .env di root proyek.
  */
 
-define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
-define('DB_PORT', getenv('DB_PORT') ?: '3306');
-define('DB_NAME', getenv('DB_NAME') ?: 'praktikum_sbd_kel2');
-define('DB_USER', getenv('DB_USER') ?: 'root');
-define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : '');
+/**
+ * Parser ringan berkas .env tanpa ketergantungan library eksternal
+ */
+function loadProjectDotEnv(string $envPath): array
+{
+    if (!is_file($envPath) || !is_readable($envPath)) {
+        return [];
+    }
+
+    $vars = [];
+    $lines = file($envPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    if ($lines === false) {
+        return [];
+    }
+
+    foreach ($lines as $line) {
+        $trimmed = trim($line);
+        if ($trimmed === '' || str_starts_with($trimmed, '#')) {
+            continue;
+        }
+
+        $eqPos = strpos($trimmed, '=');
+        if ($eqPos === false) {
+            continue;
+        }
+
+        $key = trim(substr($trimmed, 0, $eqPos));
+        $val = trim(substr($trimmed, $eqPos + 1));
+
+        // Hapus tanda kutip pembungkus ("..." atau '...') bila ada
+        if (
+            (str_starts_with($val, '"') && str_ends_with($val, '"')) ||
+            (str_starts_with($val, "'") && str_ends_with($val, "'"))
+        ) {
+            $val = substr($val, 1, -1);
+        } else {
+            // Hapus komentar inline (misal: DB_PORT=3306 # port default)
+            $hashPos = strpos($val, ' #');
+            if ($hashPos !== false) {
+                $val = trim(substr($val, 0, $hashPos));
+            }
+        }
+
+        if ($key !== '') {
+            $vars[$key] = $val;
+        }
+    }
+
+    return $vars;
+}
+
+$dotEnv = loadProjectDotEnv(dirname(__DIR__) . DIRECTORY_SEPARATOR . '.env');
+
+if (file_exists(__DIR__ . '/env.local.php')) {
+    require_once __DIR__ . '/env.local.php';
+}
+
+$resolveEnv = static function (string $key, string $default) use ($dotEnv): string {
+    $sysVal = getenv($key);
+    if ($sysVal !== false && $sysVal !== '') {
+        return $sysVal;
+    }
+    if (array_key_exists($key, $dotEnv)) {
+        return $dotEnv[$key];
+    }
+    return $default;
+};
+
+if (!defined('DB_HOST')) define('DB_HOST', $resolveEnv('DB_HOST', '127.0.0.1'));
+if (!defined('DB_PORT')) define('DB_PORT', $resolveEnv('DB_PORT', '3306'));
+if (!defined('DB_NAME')) define('DB_NAME', $resolveEnv('DB_NAME', 'praktikum_sbd_kel2'));
+if (!defined('DB_USER')) define('DB_USER', $resolveEnv('DB_USER', 'root'));
+if (!defined('APP_BASE_PATH')) define('APP_BASE_PATH', $resolveEnv('APP_BASE_PATH', ''));
+if (!defined('DB_PASS')) {
+    $sysPass = getenv('DB_PASS');
+    $passVal = ($sysPass !== false) ? $sysPass : ($dotEnv['DB_PASS'] ?? '');
+    define('DB_PASS', $passVal);
+}
 
 /**
- * Membuat koneksi ke server MySQL (tanpa memilih database terlebih dahulu)
+ * Membuat koneksi ke server MySQL (tanpa memilih database)
  */
 function getServerPdo(): PDO
 {
@@ -24,8 +97,7 @@ function getServerPdo(): PDO
 }
 
 /**
- * Mendapatkan koneksi PDO ke database praktikum_sbd_kel2.
- * Mengembalikan null bila database belum diinisialisasi.
+ * Mendapatkan koneksi PDO ke database aktif (memastikan tabel inti sudah terbentuk).
  */
 function getDb(?string &$errorMsg = null): ?PDO
 {
@@ -36,11 +108,27 @@ function getDb(?string &$errorMsg = null): ?PDO
 
     try {
         $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4', DB_HOST, DB_PORT, DB_NAME);
-        $pdo = new PDO($dsn, DB_USER, DB_PASS, [
+        $conn = new PDO($dsn, DB_USER, DB_PASS, [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES   => false,
         ]);
+
+        // Pastikan tabel inti sudah diimpor (berguna di hosting ketika DB kosong sudah dibuat tapi tabel belum ada)
+        $hasBuku = $conn->query("SHOW TABLES LIKE 'buku'")->fetch();
+        if (!$hasBuku) {
+            $errorMsg = 'Database "' . DB_NAME . '" sudah terhubung, tetapi tabel belum diimpor.';
+            return null;
+        }
+
+        // Kompatibilitas otomatis kolom password_hash pada tabel anggota
+        $colCheck = $conn->query("SHOW COLUMNS FROM anggota LIKE 'password_hash'")->fetch();
+        if (!$colCheck) {
+            $defaultMemberHash = '$2y$10$M6lpSA8vIPgKqh2gSccWQeMJbNDLJb5jw2OdOHg1Yp3vNmw3zC3ru'; // anggota123
+            $conn->exec("ALTER TABLE anggota ADD COLUMN password_hash VARCHAR(255) NOT NULL DEFAULT '{$defaultMemberHash}' AFTER email");
+        }
+
+        $pdo = $conn;
         return $pdo;
     } catch (PDOException $e) {
         $errorMsg = $e->getMessage();
@@ -49,60 +137,108 @@ function getDb(?string &$errorMsg = null): ?PDO
 }
 
 /**
- * Mengeksekusi ulang berkas SBD3F_Kelompok2_Praktikum_Perpustakaan.sql
- * untuk menginisialisasi atau mereset database ke kondisi awal praktikum.
+ * Mengeksekusi berkas SQL secara bertahap (mendukung blok DELIMITER untuk TRIGGER).
+ */
+function executeSqlScriptOnPdo(PDO $pdo, string $sqlFile): void
+{
+    $rawSql = file_get_contents($sqlFile);
+    $lines = preg_split('/\R/', $rawSql);
+    $delimiter = ';';
+    $buffer = '';
+
+    foreach ($lines as $line) {
+        $trimmed = trim($line);
+        if ($buffer === '' && ($trimmed === '' || str_starts_with($trimmed, '--'))) {
+            continue;
+        }
+
+        if (preg_match('/^DELIMITER\s+(\S+)$/i', $trimmed, $matches)) {
+            $delimiter = $matches[1];
+            continue;
+        }
+
+        $buffer .= $line . "\n";
+
+        if (str_ends_with(rtrim($buffer), $delimiter)) {
+            $stmtSql = substr(rtrim($buffer), 0, -strlen($delimiter));
+            $buffer = '';
+
+            $cleanCheck = trim(preg_replace('/^\s*--.*$/m', '', $stmtSql));
+            if ($cleanCheck === '') {
+                continue;
+            }
+
+            $stmt = $pdo->query($stmtSql);
+            if ($stmt) {
+                $stmt->closeCursor();
+            }
+        }
+    }
+}
+
+/**
+ * Menginisialisasi / mereset database (mendukung mode Lokal maupun Shared Hosting).
  */
 function initializeDatabaseFromSqlFile(string &$message): bool
 {
-    $sqlFile = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'SBD3F_Kelompok2_Praktikum_Perpustakaan.sql';
-    if (!file_exists($sqlFile)) {
-        $message = 'Berkas SBD3F_Kelompok2_Praktikum_Perpustakaan.sql tidak ditemukan.';
-        return false;
+    $sqlDir = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'database';
+    $fullSqlFile = $sqlDir . DIRECTORY_SEPARATOR . 'SBD3F_Kelompok2_Praktikum_Perpustakaan.sql';
+    $hostingSqlFile = $sqlDir . DIRECTORY_SEPARATOR . 'database_hosting.sql';
+
+    if (DB_USER !== 'root' || DB_NAME !== 'praktikum_sbd_kel2') {
+        try {
+            if (!file_exists($hostingSqlFile)) {
+                $message = 'Berkas database_hosting.sql tidak ditemukan.';
+                return false;
+            }
+            $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4', DB_HOST, DB_PORT, DB_NAME);
+            $pdoDb = new PDO($dsn, DB_USER, DB_PASS, [
+                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES   => false,
+            ]);
+            executeSqlScriptOnPdo($pdoDb, $hostingSqlFile);
+            try {
+                $pdoDb->exec("
+                    CREATE TRIGGER trg_after_delete_detail_pinjam
+                    AFTER DELETE ON detail_pinjam
+                    FOR EACH ROW
+                    INSERT INTO arsip_detail_pinjam (id_pinjam, no_inventaris, tgl_kembali, kondisi_kembali, denda, waktu_hapus, dihapus_oleh)
+                    VALUES (OLD.id_pinjam, OLD.no_inventaris, OLD.tgl_kembali, OLD.kondisi_kembali, OLD.denda, NOW(), CURRENT_USER())
+                ");
+            } catch (Throwable $ignoreTriggerRestriction) {
+                // Fallback ditangani otomatis oleh aplikasi PHP bila hosting membatasi SUPER trigger
+            }
+            $message = 'Tabel, data awal, dan View berhasil dimuat ke database "' . DB_NAME . '".';
+            return true;
+        } catch (Throwable $e) {
+            $message = 'Gagal memuat database_hosting.sql: ' . $e->getMessage();
+            return false;
+        }
     }
 
     try {
-        $pdo = getServerPdo();
-        $rawSql = file_get_contents($sqlFile);
-
-        // Pisahkan blok berdasarkan perubahan DELIMITER (untuk mendukung pembuatan TRIGGER)
-        $lines = preg_split('/\R/', $rawSql);
-        $delimiter = ';';
-        $buffer = '';
-
-        foreach ($lines as $line) {
-            $trimmed = trim($line);
-
-            // Abaikan baris kosong atau komentar satu baris
-            if ($buffer === '' && ($trimmed === '' || str_starts_with($trimmed, '--'))) {
-                continue;
-            }
-
-            if (preg_match('/^DELIMITER\s+(\S+)$/i', $trimmed, $matches)) {
-                $delimiter = $matches[1];
-                continue;
-            }
-
-            $buffer .= $line . "\n";
-
-            if (str_ends_with(rtrim($buffer), $delimiter)) {
-                $stmtSql = substr(rtrim($buffer), 0, -strlen($delimiter));
-                $buffer = '';
-
-                $cleanCheck = trim(preg_replace('/^\s*--.*$/m', '', $stmtSql));
-                if ($cleanCheck === '') {
-                    continue;
-                }
-
-                $stmt = $pdo->query($stmtSql);
-                if ($stmt) {
-                    $stmt->closeCursor();
-                }
-            }
+        if (!file_exists($fullSqlFile)) {
+            $message = 'Berkas SBD3F_Kelompok2_Praktikum_Perpustakaan.sql tidak ditemukan.';
+            return false;
         }
-
+        $pdo = getServerPdo();
+        executeSqlScriptOnPdo($pdo, $fullSqlFile);
         $message = 'Database praktikum_sbd_kel2 berhasil diinisialisasi beserta tabel, data uji, View, Trigger, dan DCL.';
         return true;
     } catch (Throwable $e) {
+        if (file_exists($hostingSqlFile)) {
+            try {
+                $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4', DB_HOST, DB_PORT, DB_NAME);
+                $pdoDb = new PDO($dsn, DB_USER, DB_PASS, [
+                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                ]);
+                executeSqlScriptOnPdo($pdoDb, $hostingSqlFile);
+                $message = 'Tabel, data awal, dan View berhasil dimuat menggunakan mode hosting.';
+                return true;
+            } catch (Throwable $inner) {
+            }
+        }
         $message = 'Gagal mengeksekusi skrip SQL: ' . $e->getMessage();
         return false;
     }

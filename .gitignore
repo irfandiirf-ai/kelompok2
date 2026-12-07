@@ -1,6 +1,23 @@
+# Environment & Kredensial Rahasia
+.env
+.env.*
+!.env.example
+config/env.local.php
+
+# Berkas Sistem Operasi
 .DS_Store
 Thumbs.db
-.env
-*.log
+desktop.ini
+
+# Editor & IDE
 .vscode/
 .idea/
+*.swp
+*.swo
+
+# Log & Berkas Sementara
+*.log
+tmp/
+temp/
+vendor/
+node_modules/
