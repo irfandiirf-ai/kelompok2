@@ -82,7 +82,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'login
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#eef2f8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <title>Masuk — Perpustakaan FTII UHAMKA</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'login
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>">
 </head>
-<body class="min-h-screen bg-[#eef2f8] flex flex-col items-center justify-center px-4 py-10">
+<body class="min-h-screen bg-[#eef2f8] flex flex-col items-center justify-center px-4 py-8">
 
     <div class="w-full max-w-[400px]">
         <!-- Brand Header -->
@@ -108,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'login
         </div>
 
         <!-- Login Card -->
-        <div class="bg-white border border-slate-200/90 rounded-xl shadow-sm p-6 sm:p-7">
+        <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-6 sm:p-7">
 
             <!-- Tab Pemilih Peran (Anggota vs Petugas Admin) -->
             <div class="grid grid-cols-2 p-1 rounded-lg bg-slate-100 mb-5 text-xs font-semibold">

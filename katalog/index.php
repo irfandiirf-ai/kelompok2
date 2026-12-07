@@ -71,10 +71,10 @@ $activePublicNav = 'katalog';
 require_once dirname(__DIR__) . '/includes/public_header.php';
 ?>
 
-<div class="flex-1 p-5 sm:p-6 space-y-5 min-w-0">
+<div class="flex-1 p-4 sm:p-6 space-y-4 sm:space-y-5 min-w-0">
 
     <!-- Filter Katalog Bergaya BookBase -->
-    <div class="bb-card p-5 space-y-4">
+    <div class="bb-card p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h1 class="text-lg font-bold text-[#0b1b3d]">Katalog Koleksi &amp; Eksemplar</h1>
@@ -86,7 +86,7 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
         </div>
 
         <!-- Baris Pill Kategori -->
-        <div class="flex items-center gap-2 overflow-x-auto pb-1">
+        <div class="flex items-center gap-2 overflow-x-auto bb-no-scrollbar pb-1">
             <a href="<?= url('katalog/') ?><?= $q ? '?q=' . urlencode($q) : '' ?>"
                class="bb-pill <?= $kategori === '' ? 'active' : '' ?>">Semua</a>
             <?php foreach ($kategoriMap as $kode => $nama): ?>
@@ -126,7 +126,7 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
     <?php if ($loggedMember): ?>
         <form id="multiBorrowForm" action="<?= url('member/dashboard/') ?>" method="post">
             <input type="hidden" name="action" value="pinjam_koleksi">
-            <div id="multiBorrowBar" class="hidden sticky top-4 z-20 mb-4 p-4 rounded-2xl bg-[#061a3a] text-white shadow-xl flex flex-wrap items-center justify-between gap-3">
+            <div id="multiBorrowBar" class="hidden sticky top-16 lg:top-4 z-20 mb-4 p-4 rounded-2xl bg-[#061a3a] text-white shadow-xl flex flex-wrap items-center justify-between gap-3">
                 <div class="text-xs">
                     <span id="selectedCount" class="font-bold text-amber-400">0</span> eksemplar dipilih ke dalam transaksi peminjaman (<code class="font-mono-code">detail_pinjam</code>)
                 </div>
@@ -148,7 +148,7 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
                 $siap = (int) $bk['siap_pinjam'];
                 $eksItems = $eksemplarByBuku[$bk['kd_buku']] ?? [];
                 ?>
-                <div class="bb-card p-5 flex flex-col md:flex-row gap-5">
+                <div class="bb-card p-4 sm:p-5 flex flex-col md:flex-row gap-4 sm:gap-5">
                     <!-- Sampul Buku 3D di Kiri -->
                     <div class="w-full md:w-44 flex-shrink-0">
                         <?= renderBookStage($bk, true) ?>
@@ -158,7 +158,7 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
                     <div class="flex-1 space-y-4 min-w-0">
                         <div class="flex flex-wrap items-start justify-between gap-3">
                             <div>
-                                <div class="flex items-center gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
                                     <span class="inst-badge inst-badge-navy"><?= e($kategoriMap[$bk['kd_kategori']] ?? $bk['kd_kategori']) ?></span>
                                     <span class="text-xs font-mono-code text-[#7b8798]"><?= e($bk['kd_buku']) ?> &middot; ISBN <?= e($bk['isbn']) ?></span>
                                 </div>
@@ -178,7 +178,7 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
                         </div>
 
                         <?php if (!empty($eksItems)): ?>
-                            <div class="border border-[#e5eaf2] rounded-xl overflow-hidden">
+                            <div class="border border-[#e5eaf2] rounded-xl overflow-x-auto">
                                 <table class="inst-table text-xs">
                                     <thead>
                                         <tr>

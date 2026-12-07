@@ -104,25 +104,28 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
 <?php else: ?>
 
     <!-- CENTER CANVAS (Recommended + Categories seperti BookBase UI) -->
-    <div class="flex-1 p-5 sm:p-6 space-y-6 min-w-0">
+    <div class="flex-1 p-4 sm:p-6 space-y-4 sm:space-y-6 min-w-0">
 
         <!-- CARD 1: RECOMMENDED (4 Sampul Buku 3D Utama) -->
-        <section class="bb-card p-5 sm:p-6">
-            <div class="flex items-center justify-between mb-5">
-                <h2 class="text-base font-bold text-[#0b1b3d]">Rekomendasi Utama</h2>
+        <section class="bb-card p-4 sm:p-6">
+            <div class="flex items-center justify-between mb-4 sm:mb-5">
+                <div>
+                    <h2 class="text-base font-bold text-[#0b1b3d]">Rekomendasi Utama</h2>
+                    <p class="text-[11px] text-[#7b8798] xl:hidden mt-0.5">Ketuk sampul buku untuk melihat detail &amp; pinjam</p>
+                </div>
                 <a href="<?= url('katalog/') ?>" class="bb-see-all">
                     <span>Lihat Semua</span>
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m9 18 6-6-6-6"/></svg>
                 </a>
             </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
                 <?php foreach ($recommendedBooks as $idx => $bk): ?>
                     <div onclick="selectBook('<?= e($bk['kd_buku']) ?>', this)"
                          data-book-card="<?= e($bk['kd_buku']) ?>"
                          class="bb-book-card <?= $idx === 0 ? 'selected' : '' ?>">
                         <?= renderBookStage($bk, false) ?>
-                        <div class="mt-3 px-1">
+                        <div class="mt-2.5 sm:mt-3 px-1">
                             <h3 class="text-[13px] font-bold text-[#0b1b3d] truncate" title="<?= e($bk['judul']) ?>">
                                 <?= e($bk['judul']) ?>
                             </h3>
@@ -134,7 +137,7 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
         </section>
 
         <!-- CARD 2: CATEGORIES (Filter Pill Biru + Grid Buku Interaktif) -->
-        <section class="bb-card p-5 sm:p-6">
+        <section class="bb-card p-4 sm:p-6">
             <div class="flex items-center justify-between mb-4">
                 <h2 class="text-base font-bold text-[#0b1b3d]">Kategori Koleksi</h2>
                 <a href="<?= url('katalog/') ?>?tersedia=1" title="Filter Tersedia" class="w-8 h-8 rounded-lg bg-[#eef4ff] text-[#0061ff] flex items-center justify-center hover:bg-[#dce8ff] transition">
@@ -143,7 +146,7 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
             </div>
 
             <!-- Baris Filter Pill Kategori -->
-            <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-5">
+            <div class="flex items-center gap-2 overflow-x-auto bb-no-scrollbar pb-2 mb-4 sm:mb-5">
                 <button type="button" onclick="filterCategory('ALL', this)" class="bb-pill active" data-cat-btn="ALL">
                     Semua
                 </button>
@@ -194,13 +197,34 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
 
     </div>
 
-    <!-- RIGHT DARK-NAVY BOOK INSPECTOR PANEL (Persis BookBase UI) -->
+    <!-- RIGHT DARK-NAVY BOOK INSPECTOR PANEL (Desktop: Sidebar Kanan, Mobile/Tablet: Slide-Up Bottom Sheet) -->
     <?php if ($initialBook): ?>
-        <aside class="w-full xl:w-[320px] bg-[#061a3a] text-white p-7 flex flex-col justify-between flex-shrink-0">
+        <div id="bookInspectorBackdrop"
+             onclick="closeBookInspector()"
+             class="bb-sheet-backdrop xl:hidden"></div>
+
+        <aside id="bookInspectorPanel"
+               class="bb-inspector-sheet w-full xl:w-[320px] bg-[#061a3a] text-white p-7 flex flex-col justify-between flex-shrink-0">
             <div>
+                <!-- Mobile Sheet Drag Handle & Close Bar (< 1280px) -->
+                <div class="xl:hidden mb-4">
+                    <div class="w-10 h-1 rounded-full bg-white/25 mx-auto mb-3"></div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-300">Detail Buku</span>
+                        <button type="button"
+                                onclick="closeBookInspector()"
+                                aria-label="Tutup detail buku"
+                                class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center active:scale-90 transition">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Preview Sampul Buku Terpilih -->
                 <div id="inspStage"
-                     class="w-48 mx-auto rounded-2xl p-5 shadow-2xl flex items-center justify-center transition-colors duration-200"
+                     class="w-44 xl:w-48 mx-auto rounded-2xl p-4 xl:p-5 shadow-2xl flex items-center justify-center transition-colors duration-200"
                      style="background-color: <?= e($initialBook['theme']['stage_bg']) ?>;">
                     <div id="inspJacket"
                          class="bb-jacket max-w-[132px]"
@@ -223,7 +247,7 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
                 </div>
 
                 <!-- Judul, Penulis & Bintang Rating -->
-                <div class="text-center mt-6">
+                <div class="text-center mt-5 xl:mt-6">
                     <h2 id="inspTitle" class="text-base font-bold text-white leading-snug">
                         <?= e($initialBook['judul']) ?>
                     </h2>
@@ -238,7 +262,7 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
                 </div>
 
                 <!-- 3 Kolom Statistik dengan Pemisah Vertikal -->
-                <div class="grid grid-cols-3 text-center mt-6 py-3 border-y border-white/10">
+                <div class="grid grid-cols-3 text-center mt-5 xl:mt-6 py-3 border-y border-white/10">
                     <div>
                         <div id="inspYear" class="text-sm font-bold text-white"><?= (int) $initialBook['tahun_terbit'] ?></div>
                         <div class="text-[10.5px] text-slate-400 mt-0.5">Tahun</div>
@@ -254,13 +278,13 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
                 </div>
 
                 <!-- Deskripsi Bibliografis -->
-                <p id="inspDesc" class="text-xs text-slate-300/90 leading-relaxed text-center mt-5">
+                <p id="inspDesc" class="text-xs text-slate-300/90 leading-relaxed text-center mt-4 xl:mt-5">
                     <?= e($initialBook['deskripsi']) ?>
                 </p>
             </div>
 
             <!-- Form Peminjaman Langsung (Tombol Biru "Pinjam Sekarang") -->
-            <div class="mt-7 pt-4 border-t border-white/10">
+            <div class="mt-6 xl:mt-7 pt-4 border-t border-white/10">
                 <?php if ($loggedMember): ?>
                     <form action="<?= url('member/dashboard/') ?>" method="post" id="inspBorrowForm" class="space-y-3">
                         <input type="hidden" name="action" value="pinjam_koleksi">
@@ -303,6 +327,30 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
     <script>
         const BOOKS_DATA = <?= json_encode($booksPayload, JSON_UNESCAPED_UNICODE) ?>;
         const IS_MEMBER = <?= $loggedMember ? 'true' : 'false' ?>;
+
+        function openBookInspector() {
+            if (window.innerWidth >= 1280) return;
+            const panel = document.getElementById('bookInspectorPanel');
+            const backdrop = document.getElementById('bookInspectorBackdrop');
+            if (!panel || !backdrop) return;
+            panel.classList.add('is-open');
+            backdrop.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookInspector() {
+            const panel = document.getElementById('bookInspectorPanel');
+            const backdrop = document.getElementById('bookInspectorBackdrop');
+            if (panel) panel.classList.remove('is-open');
+            if (backdrop) backdrop.classList.remove('is-open');
+            document.body.style.overflow = '';
+        }
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth >= 1280) {
+                closeBookInspector();
+            }
+        });
 
         function selectBook(kdBuku, cardEl) {
             const b = BOOKS_DATA[kdBuku];
@@ -359,6 +407,8 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
                     btnText.textContent = 'Eksemplar Sedang Dipinjam';
                 }
             }
+
+            openBookInspector();
         }
 
         function filterCategory(catCode, btnEl) {

@@ -90,7 +90,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#eef2f8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <title>Daftar Akun Anggota — Perpustakaan FTII UHAMKA</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>">
 </head>
-<body class="min-h-screen bg-[#eef2f8] flex flex-col items-center justify-center px-4 py-10">
+<body class="min-h-screen bg-[#eef2f8] flex flex-col items-center justify-center px-4 py-8">
 
     <div class="w-full max-w-[490px]">
         <div class="text-center mb-6">
@@ -112,7 +114,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p class="text-sm text-slate-500 mt-1">Daftar keanggotaan untuk meminjam koleksi buku lintas cabang</p>
         </div>
 
-        <div class="bg-white border border-slate-200/90 rounded-xl shadow-sm p-6 sm:p-7">
+        <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-6 sm:p-7">
             <?php if ($error): ?>
                 <div class="mb-4 px-3.5 py-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
                     <?= e($error) ?>

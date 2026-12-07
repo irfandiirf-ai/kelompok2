@@ -1,5 +1,5 @@
 <?php /** Panel kanan biru tua — Kartu Anggota Digital */ ?>
-<aside class="w-full xl:w-[300px] bg-[#061a3a] text-white p-7 flex flex-col justify-between flex-shrink-0">
+<aside class="mx-4 mb-4 rounded-2xl xl:mx-0 xl:mb-0 xl:rounded-none xl:w-[300px] bg-[#061a3a] text-white p-6 xl:p-7 flex flex-col justify-between flex-shrink-0 shadow-lg xl:shadow-none">
     <div>
         <div class="text-center">
             <div class="w-20 h-20 mx-auto rounded-2xl bg-[#0061ff] text-white font-bold text-2xl flex items-center justify-center shadow-xl shadow-blue-600/30">

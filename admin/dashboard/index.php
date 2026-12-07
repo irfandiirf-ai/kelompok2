@@ -77,35 +77,35 @@ require_once dirname(__DIR__, 2) . '/includes/header.php';
 </div>
 
 <!-- Kartu Metrik Operasional -->
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
     <div class="inst-stat-box">
         <div class="text-xs font-medium text-slate-500">Koleksi Katalog</div>
-        <div class="text-2xl font-bold text-slate-900 tracking-tight mt-1"><?= $stats['total_buku'] ?> Judul</div>
-        <div class="text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100">
-            <span class="font-semibold text-emerald-700"><?= $stats['eksemplar_ready'] ?> tersedia</span> dari <?= $stats['total_eksemplar'] ?> eksemplar
+        <div class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mt-1"><?= $stats['total_buku'] ?> Judul</div>
+        <div class="text-[11px] sm:text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100">
+            <span class="font-semibold text-emerald-700"><?= $stats['eksemplar_ready'] ?> tersedia</span> dari <?= $stats['total_eksemplar'] ?> eks
         </div>
     </div>
 
     <div class="inst-stat-box">
         <div class="text-xs font-medium text-slate-500">Anggota Aktif</div>
-        <div class="text-2xl font-bold text-slate-900 tracking-tight mt-1"><?= $stats['total_anggota'] ?> Orang</div>
-        <div class="text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100">
-            Mahasiswa, Dosen, Tendik, Alumni, Tamu
+        <div class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mt-1"><?= $stats['total_anggota'] ?> Orang</div>
+        <div class="text-[11px] sm:text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100">
+            Mahasiswa, Dosen, Tendik, Alumni
         </div>
     </div>
 
     <div class="inst-stat-box">
         <div class="text-xs font-medium text-slate-500">Pinjaman Berjalan</div>
-        <div class="text-2xl font-bold text-slate-900 tracking-tight mt-1"><?= $stats['pinjam_aktif'] ?> Transaksi</div>
-        <div class="text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100">
+        <div class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mt-1"><?= $stats['pinjam_aktif'] ?> Transaksi</div>
+        <div class="text-[11px] sm:text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100">
             <span class="font-semibold text-rose-600"><?= $stats['pinjam_terlambat'] ?> terlambat</span> melewati tenggat
         </div>
     </div>
 
     <div class="inst-stat-box">
         <div class="text-xs font-medium text-slate-500">Akumulasi Denda</div>
-        <div class="text-2xl font-bold text-slate-900 tracking-tight mt-1"><?= formatRupiah($stats['total_denda']) ?></div>
-        <div class="text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100">
+        <div class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mt-1"><?= formatRupiah($stats['total_denda']) ?></div>
+        <div class="text-[11px] sm:text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100">
             Log arsip trigger: <span class="font-semibold text-slate-700"><?= $stats['total_arsip'] ?> baris</span>
         </div>
     </div>
@@ -172,26 +172,28 @@ require_once dirname(__DIR__, 2) . '/includes/header.php';
                 <h2 class="text-sm font-bold text-slate-900">Stok Eksemplar Cabang</h2>
                 <p class="text-xs text-slate-500 mt-0.5">Pemantauan stok tiap fakultas</p>
             </div>
-            <table class="inst-table">
-                <thead>
-                    <tr>
-                        <th>Cabang</th>
-                        <th class="text-right">Total</th>
-                        <th class="text-right">Tersedia</th>
-                        <th class="text-right">Pinjam</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($cabangStats as $cb): ?>
+            <div class="overflow-x-auto">
+                <table class="inst-table">
+                    <thead>
                         <tr>
-                            <td class="font-semibold text-slate-900"><?= e($cb['kd_cabang']) ?></td>
-                            <td class="text-right font-mono-code text-slate-600"><?= (int) $cb['total_koleksi'] ?></td>
-                            <td class="text-right font-mono-code text-emerald-700 font-semibold"><?= (int) $cb['tersedia'] ?></td>
-                            <td class="text-right font-mono-code text-amber-700"><?= (int) $cb['dipinjam'] ?></td>
+                            <th>Cabang</th>
+                            <th class="text-right">Total</th>
+                            <th class="text-right">Tersedia</th>
+                            <th class="text-right">Pinjam</th>
                         </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($cabangStats as $cb): ?>
+                            <tr>
+                                <td class="font-semibold text-slate-900"><?= e($cb['kd_cabang']) ?></td>
+                                <td class="text-right font-mono-code text-slate-600"><?= (int) $cb['total_koleksi'] ?></td>
+                                <td class="text-right font-mono-code text-emerald-700 font-semibold"><?= (int) $cb['tersedia'] ?></td>
+                                <td class="text-right font-mono-code text-amber-700"><?= (int) $cb['dipinjam'] ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <div class="inst-panel p-5 space-y-3">
