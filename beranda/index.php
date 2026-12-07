@@ -201,10 +201,10 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
     <?php if ($initialBook): ?>
         <div id="bookInspectorBackdrop"
              onclick="closeBookInspector()"
-             class="bb-sheet-backdrop xl:hidden"></div>
+             class="bb-sheet-backdrop xl:hidden fixed inset-0 z-[58] bg-[#061a3a]/50 backdrop-blur-sm opacity-0 invisible pointer-events-none transition-all duration-200"></div>
 
         <aside id="bookInspectorPanel"
-               class="bb-inspector-sheet w-full xl:w-[320px] bg-[#061a3a] text-white p-7 flex flex-col justify-between flex-shrink-0">
+               class="bb-inspector-sheet w-full xl:w-[320px] bg-[#061a3a] text-white p-6 xl:p-7 flex flex-col justify-between flex-shrink-0 max-xl:fixed max-xl:inset-x-0 max-xl:bottom-0 max-xl:z-[60] max-xl:max-h-[88dvh] max-xl:overflow-y-auto max-xl:rounded-t-3xl max-xl:shadow-2xl max-xl:transition-all max-xl:duration-300 max-xl:translate-y-full max-xl:invisible">
             <div>
                 <!-- Mobile Sheet Drag Handle & Close Bar (< 1280px) -->
                 <div class="xl:hidden mb-4">
@@ -333,16 +333,24 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
             const panel = document.getElementById('bookInspectorPanel');
             const backdrop = document.getElementById('bookInspectorBackdrop');
             if (!panel || !backdrop) return;
-            panel.classList.add('is-open');
-            backdrop.classList.add('is-open');
+            panel.classList.remove('max-xl:translate-y-full', 'max-xl:invisible');
+            panel.classList.add('max-xl:translate-y-0', 'max-xl:visible', 'is-open');
+            backdrop.classList.remove('opacity-0', 'invisible', 'pointer-events-none');
+            backdrop.classList.add('opacity-100', 'visible', 'pointer-events-auto', 'is-open');
             document.body.style.overflow = 'hidden';
         }
 
         function closeBookInspector() {
             const panel = document.getElementById('bookInspectorPanel');
             const backdrop = document.getElementById('bookInspectorBackdrop');
-            if (panel) panel.classList.remove('is-open');
-            if (backdrop) backdrop.classList.remove('is-open');
+            if (panel) {
+                panel.classList.remove('max-xl:translate-y-0', 'max-xl:visible', 'is-open');
+                panel.classList.add('max-xl:translate-y-full', 'max-xl:invisible');
+            }
+            if (backdrop) {
+                backdrop.classList.remove('opacity-100', 'visible', 'pointer-events-auto', 'is-open');
+                backdrop.classList.add('opacity-0', 'invisible', 'pointer-events-none');
+            }
             document.body.style.overflow = '';
         }
 

@@ -31,9 +31,9 @@ $adminMenus = [
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>">
+    <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>?v=<?= @filemtime(APP_ROOT . '/assets/css/style.css') ?: '2' ?>">
 </head>
-<body class="min-h-screen bg-[#eef2f8] text-[#0b1b3d] flex flex-col lg:flex-row bb-has-bottom-nav">
+<body class="min-h-screen bg-[#eef2f8] text-[#0b1b3d] flex flex-col lg:flex-row pb-20 lg:pb-0 bb-has-bottom-nav">
 
     <!-- SIDEBAR ADMIN (Desktop >= 1024px) -->
     <aside class="hidden lg:flex lg:w-[240px] bg-white border-r border-[#e5eaf2] flex-shrink-0 flex-col justify-between">
@@ -87,7 +87,7 @@ $adminMenus = [
 
         <!-- MOBILE ADMIN APP TOP BAR (< 1024px) -->
         <?php $hasAdminQuery = trim($_GET['q'] ?? '') !== ''; ?>
-        <header class="lg:hidden sticky top-0 z-30 bb-mobile-topbar flex-shrink-0">
+        <header class="lg:hidden sticky top-0 z-30 bb-mobile-topbar bg-white/95 backdrop-blur-md border-b border-[#e5eaf2] flex-shrink-0">
             <div class="h-14 px-4 flex items-center justify-between gap-2">
                 <a href="<?= url('admin/dashboard/') ?>" class="flex items-center gap-2.5 min-w-0">
                     <div class="w-8 h-8 rounded-xl bg-[#0061ff] text-white flex items-center justify-center shadow-sm shadow-blue-500/25 flex-shrink-0">
@@ -107,7 +107,7 @@ $adminMenus = [
                             id="bbAdminSearchBtn"
                             onclick="bbToggleMobileSearch('bbAdminSearchBar', 'bbAdminSearchBtn', 'bbAdminSearchInput')"
                             aria-label="Cari buku"
-                            class="bb-mobile-icon-btn <?= $hasAdminQuery ? 'active' : '' ?>">
+                            class="bb-mobile-icon-btn w-9 h-9 rounded-xl inline-flex items-center justify-center relative <?= $hasAdminQuery ? 'active bg-[#eef4ff] text-[#0061ff]' : 'bg-[#f4f7fc] text-[#0b1b3d]' ?>">
                         <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                         </svg>
