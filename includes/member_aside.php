@@ -45,7 +45,7 @@
 
     <div class="mt-7 pt-4 border-t border-white/10">
         <a href="<?= url('katalog/') ?>?tersedia=1"
-           class="w-full py-3.5 px-5 rounded-xl bg-[#0061ff] hover:bg-[#0051d6] text-white font-semibold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-blue-600/35">
+           class="w-full py-3.5 px-5 rounded-xl bg-[#0061ff] hover:bg-[#0051d6] text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
             <span>Jelajahi &amp; Pinjam Buku</span>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
         </a>

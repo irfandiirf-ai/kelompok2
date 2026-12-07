@@ -303,7 +303,7 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
                         <button type="submit"
                                 id="inspBorrowBtn"
                                 <?= empty($initialBook['ready_items']) ? 'disabled' : '' ?>
-                                class="w-full py-3.5 px-5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2.5 transition shadow-lg <?= empty($initialBook['ready_items']) ? 'bg-slate-700 text-slate-400 cursor-not-allowed shadow-none' : 'bg-[#0061ff] hover:bg-[#0051d6] text-white shadow-blue-600/35' ?>">
+                                class="w-full py-3.5 px-5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2.5 transition <?= empty($initialBook['ready_items']) ? 'bg-slate-700 text-slate-400 cursor-not-allowed' : 'bg-[#0061ff] hover:bg-[#0051d6] text-white' ?>">
                             <span id="inspBtnText"><?= empty($initialBook['ready_items']) ? 'Eksemplar Sedang Dipinjam' : 'Pinjam Sekarang' ?></span>
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
@@ -313,7 +313,7 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
                 <?php else: ?>
                     <a href="<?= url('login/') ?>"
                        id="inspGuestBtn"
-                       class="w-full py-3.5 px-5 rounded-xl bg-[#0061ff] hover:bg-[#0051d6] text-white font-semibold text-sm flex items-center justify-center gap-2.5 transition shadow-lg shadow-blue-600/35">
+                       class="w-full py-3.5 px-5 rounded-xl bg-[#0061ff] hover:bg-[#0051d6] text-white font-semibold text-sm flex items-center justify-center gap-2.5 transition">
                         <span>Buat Akun / Masuk untuk Pinjam</span>
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
@@ -406,7 +406,7 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
                     });
                     selectWrap.classList.remove('hidden');
                     btn.disabled = false;
-                    btn.className = 'w-full py-3.5 px-5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2.5 transition shadow-lg bg-[#0061ff] hover:bg-[#0051d6] text-white shadow-blue-600/35';
+                    btn.className = 'w-full py-3.5 px-5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2.5 transition bg-[#0061ff] hover:bg-[#0051d6] text-white';
                     btnText.textContent = 'Pinjam Sekarang';
                 } else {
                     selectWrap.classList.add('hidden');

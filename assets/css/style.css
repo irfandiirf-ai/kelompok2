@@ -80,7 +80,6 @@ body {
 .bb-nav-item.active .bb-nav-icon {
     background-color: var(--bb-blue);
     color: #ffffff;
-    box-shadow: 0 6px 14px rgba(0, 97, 255, 0.28);
 }
 
 /* White Content Cards on #EEF2F8 Canvas */
@@ -140,7 +139,6 @@ body {
     background-color: var(--bb-blue);
     color: #ffffff;
     font-weight: 600;
-    box-shadow: 0 4px 12px rgba(0, 97, 255, 0.25);
 }
 
 .bb-see-all {
@@ -309,7 +307,6 @@ body {
 .inst-btn-gold {
     background-color: var(--bb-blue);
     color: #ffffff;
-    box-shadow: 0 4px 12px rgba(0, 97, 255, 0.22);
 }
 
 .inst-btn-primary:hover,
