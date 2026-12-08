@@ -21,3 +21,7 @@ tmp/
 temp/
 vendor/
 node_modules/
+
+# Presentasi (tidak di-push ke repo web)
+presentasi/
+*.pptx
