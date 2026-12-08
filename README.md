@@ -35,8 +35,3 @@ sbd-kelompok2/
     ├── anggota/index.php         # CRUD Anggota & Tarif Denda
     ├── arsip/index.php           # Log Arsip Trigger (Q19) & Jadwal Piket
     └── query/index.php           # Verifikasi Interaktif Query Q1–Q20
-```
-
-## Akun Pengujian
-- **Anggota Peminjam:** `AGT002` (atau `AGT001`–`AGT008`) / Password: `anggota123`
-- **Petugas / Admin:** `admin` (atau `irfandi`, `gerald`, `wildan`, `putri`) / Password: `admin123`
