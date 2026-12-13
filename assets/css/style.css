@@ -386,7 +386,7 @@ html {
     --navy-deep: #062B55;
     --leaf: #3FAE5F;
     --leaf-text: #2E8B57;
-    --sun: #F2D52E;
+    --sun: #FFD84D;
     --cream: #F8F5EA;
     --paper: #FFFFFF;
     --line: #E4DFC8;
@@ -951,6 +951,21 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; }
 
 /* Mobile App Viewport Clearance & Touch Polish (< 1024px) */
 @media (max-width: 1023.98px) {
+    .bb-mobile-topbar a > div:last-child > span:first-child {
+        color: white !important;
+    }
+    .bb-mobile-topbar a > div:last-child > span:last-child {
+        color: rgba(255,255,255,.72) !important;
+    }
+    .bb-bnav-item.active,
+    .bb-bnav-item.active .bb-bnav-label {
+        color: var(--navy-deep) !important;
+    }
+    .bb-bnav-item.active .bb-bnav-icon,
+    .bb-bnav-icon.bb-bnav-icon-active {
+        background: #FFD84D !important;
+        color: var(--navy-deep) !important;
+    }
     body.bb-has-bottom-nav {
         padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
         overscroll-behavior-y: contain;
