@@ -25,3 +25,7 @@ node_modules/
 # Presentasi (tidak di-push ke repo web)
 presentasi/
 *.pptx
+
+# Aset referensi desain dan berkas sumber yang tidak dipakai runtime
+Paket-Referensi-Mockup-BookBase/
+foto_team/foto_putri.pdf

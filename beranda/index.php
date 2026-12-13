@@ -103,6 +103,34 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
     </div>
 <?php else: ?>
 
+    <div class="bb-home-layout">
+    <!-- HERO KAMPUS HANGAT -->
+    <section class="bb-home-hero" data-reveal>
+        <div class="bb-home-hero-copy">
+            <span class="bb-kicker">PERPUSTAKAAN DIGITAL FTII</span>
+            <h1>Cari bukunya, <em>pinjam</em> langsung dari sini.</h1>
+            <p>Koleksi lintas cabang FTII UHAMKA, gampang dicari dan langsung bisa dipinjam.</p>
+            <form action="<?= url('katalog/') ?>" method="get" class="bb-home-search">
+                <input type="text" name="q" value="<?= e($_GET['q'] ?? '') ?>" placeholder="Cari judul, penulis, atau ISBN..." aria-label="Cari buku">
+                <button type="submit" class="inst-btn inst-btn-primary">Cari</button>
+            </form>
+            <div class="bb-category-chips">
+                <?php foreach ($kategoriMap as $kode => $label): ?>
+                    <a href="<?= url('katalog/') ?>?q=<?= urlencode($label) ?>" class="bb-pill"><?= e($label) ?></a>
+                <?php endforeach; ?>
+            </div>
+        </div>
+        <div class="bb-book-rack" aria-hidden="true">
+            <?php foreach (array_slice($allBooks, 0, 5) as $index => $rackBook): ?>
+                <?php $rackTheme = getBookVisualTheme($rackBook['kd_buku'], $rackBook['kd_kategori']); ?>
+                <div class="bb-rack-book bb-rack-book-<?= $index + 1 ?>" style="background:<?= e($rackTheme['jacket_bg']) ?>;color:<?= e($rackTheme['jacket_text']) ?>">
+                    <span><?= e($rackBook['kd_kategori']) ?></span>
+                </div>
+            <?php endforeach; ?>
+            <div class="bb-rack-shelf"></div>
+        </div>
+    </section>
+
     <!-- CENTER CANVAS (Recommended + Categories seperti BookBase UI) -->
     <div class="flex-1 p-4 sm:p-6 space-y-4 sm:space-y-6 min-w-0">
 
@@ -195,6 +223,36 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
             </div>
         </section>
 
+    </div>
+
+    <?php
+    $teamMembers = [
+        ['nama' => 'Wildan Malaki', 'peran' => 'Front-end Developer', 'foto' => 'foto_team/wildan.jpg'],
+        ['nama' => 'Irfandi Abdillah', 'peran' => 'Back End Developer', 'foto' => 'foto_team/Irfandi.webp'],
+        ['nama' => 'Putri Ramadhan', 'peran' => 'Tech Lead', 'foto' => 'foto_team/putri.png'],
+        ['nama' => 'Fathimah Ismaili', 'peran' => 'Presentation Outlining', 'foto' => 'foto_team/Fathimah.jpeg'],
+        ['nama' => 'Gerald', 'peran' => 'Brainstorming', 'foto' => null],
+    ];
+    ?>
+    <section class="bb-team-section" data-reveal>
+        <h2>Orang-orang di balik BookBase</h2>
+        <p>Kelompok 2, Kelas 3F Teknik Informatika</p>
+        <div class="bb-team-grid">
+            <?php foreach ($teamMembers as $member): ?>
+                <article class="bb-team-card">
+                    <?php if (!empty($member['foto'])): ?>
+                        <img class="bb-team-photo" src="<?= url($member['foto']) ?>" alt="Foto <?= e($member['nama']) ?>">
+                    <?php else: ?>
+                        <div class="bb-team-avatar"><?= e(strtoupper(substr($member['nama'], 0, 1))) ?></div>
+                    <?php endif; ?>
+                    <div class="bb-team-info">
+                        <strong><?= e($member['nama']) ?></strong>
+                        <span><?= e($member['peran']) ?></span>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </section>
     </div>
 
     <!-- RIGHT DARK-NAVY BOOK INSPECTOR PANEL (Desktop: Sidebar Kanan, Mobile/Tablet: Slide-Up Bottom Sheet) -->

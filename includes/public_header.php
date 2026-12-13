@@ -35,29 +35,26 @@ $sideNav = [
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#0A3F7A">
+    <link rel="icon" type="image/webp" href="<?= url('assets/img/ftii-uhamka.webp') ?>">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <title><?= e($publicTitle) ?> — BookBase FTII UHAMKA</title>
+    <title><?= e($publicTitle) ?> · BookBase FTII UHAMKA</title>
+    <script>document.documentElement.classList.add('js')</script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>?v=<?= @filemtime(APP_ROOT . '/assets/css/style.css') ?: '2' ?>">
 </head>
-<body class="min-h-screen bg-[#eef2f8] text-[#0b1b3d] flex flex-col lg:flex-row pb-20 lg:pb-0 bb-has-bottom-nav">
+<body class="min-h-screen bg-[#eef2f8] text-[#0b1b3d] flex flex-col lg:flex-row pb-20 lg:pb-0 bb-has-bottom-nav bb-public-shell">
 
     <!-- SIDEBAR KIRI (Desktop >= 1024px) -->
     <aside class="hidden lg:flex lg:w-[235px] bg-white border-r border-[#e5eaf2] flex-shrink-0 flex-col justify-between">
         <div>
             <div class="h-20 px-6 flex items-center justify-between">
                 <a href="<?= url('beranda/') ?>" class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-[#0061ff] text-white flex items-center justify-center shadow-md shadow-blue-500/25">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                            <path d="M9 22V12h6v10"/>
-                        </svg>
-                    </div>
+                    <img src="<?= url('assets/img/ftii-uhamka.webp') ?>" alt="Logo FTII UHAMKA" class="h-11 w-auto">
                     <div>
                         <span class="text-[19px] font-bold tracking-tight text-[#0b1b3d]">BookBase</span>
                         <span class="block text-[10px] font-medium text-[#7b8798] -mt-1">FTII UHAMKA</span>
@@ -128,12 +125,7 @@ $sideNav = [
         <header class="lg:hidden sticky top-0 z-30 bb-mobile-topbar bg-white/95 backdrop-blur-md border-b border-[#e5eaf2] flex-shrink-0">
             <div class="h-14 px-4 flex items-center justify-between gap-2">
                 <a href="<?= url('beranda/') ?>" class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-8 h-8 rounded-xl bg-[#0061ff] text-white flex items-center justify-center shadow-sm shadow-blue-500/25 flex-shrink-0">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                            <path d="M9 22V12h6v10"/>
-                        </svg>
-                    </div>
+                    <img src="<?= url('assets/img/ftii-uhamka.webp') ?>" alt="Logo FTII UHAMKA" class="h-[34px] w-auto flex-shrink-0">
                     <div class="min-w-0">
                         <span class="block text-[15px] font-bold tracking-tight text-[#0b1b3d] leading-tight">BookBase</span>
                         <span class="block text-[10px] font-medium text-[#7b8798] truncate leading-tight"><?= e($publicTitle) ?></span>

@@ -83,85 +83,83 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'login
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#eef2f8">
+    <meta name="theme-color" content="#0A3F7A">
+    <link rel="icon" type="image/webp" href="<?= url('assets/img/ftii-uhamka.webp') ?>">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Masuk — Perpustakaan FTII UHAMKA</title>
+    <title>Masuk · BookBase FTII UHAMKA</title>
+    <script>document.documentElement.classList.add('js')</script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>?v=<?= @filemtime(APP_ROOT . '/assets/css/style.css') ?: '2' ?>">
 </head>
-<body class="min-h-screen bg-[#eef2f8] flex flex-col items-center justify-center px-4 py-8">
+<body class="bb-login-page">
 
-    <div class="w-full max-w-[400px]">
-        <!-- Brand Header -->
-        <div class="text-center mb-6">
-            <a href="<?= url('beranda/') ?>" class="inline-flex items-center justify-center w-12 h-12 mb-3 rounded-2xl bg-[#0061ff] text-white shadow-lg shadow-blue-500/25">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                    <path d="M9 22V12h6v10"/>
-                </svg>
+    <main class="bb-login-card">
+        <section class="bb-login-visual">
+            <a href="<?= url('beranda/') ?>" class="bb-login-brand" aria-label="Kembali ke beranda">
+                <img src="<?= url('assets/img/ftii-uhamka.webp') ?>" alt="Logo FTII UHAMKA">
             </a>
-            <h1 class="text-xl font-bold text-[#0b1b3d] tracking-tight">BookBase FTII</h1>
-            <p class="text-sm text-slate-500 mt-1">
-                <?= $roleTab === 'admin' ? 'Masuk ke Dashboard Petugas / Admin' : 'Masuk akun anggota untuk meminjam koleksi' ?>
-            </p>
-        </div>
 
-        <!-- Login Card -->
-        <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-6 sm:p-7">
-
-            <!-- Tab Pemilih Peran (Anggota vs Petugas Admin) -->
-            <div class="grid grid-cols-2 p-1 rounded-lg bg-slate-100 mb-5 text-xs font-semibold">
-                <a href="<?= url('login/') ?>?role=anggota"
-                   class="text-center py-2 rounded-md transition <?= $roleTab === 'anggota' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800' ?>">
-                    Anggota Peminjam
-                </a>
-                <a href="<?= url('login/') ?>?role=admin"
-                   class="text-center py-2 rounded-md transition <?= $roleTab === 'admin' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800' ?>">
-                    Petugas / Admin
-                </a>
+            <div class="bb-login-intro">
+                <h1>Halo lagi.<br>Lanjut <em>baca</em> yuk.</h1>
+                <p><?= $roleTab === 'admin' ? 'Masuk buat mengelola sirkulasi dan data perpustakaan.' : 'Masuk buat cek pinjamanmu, lihat tenggat, dan pinjam buku baru.' ?></p>
             </div>
 
+            <div class="bb-login-books" aria-hidden="true">
+                <div class="bb-login-book bb-login-book-1"><small>Basis Data</small></div>
+                <div class="bb-login-book bb-login-book-2"><small>Algoritma</small></div>
+                <div class="bb-login-book bb-login-book-3"><small>Jaringan</small></div>
+                <div class="bb-login-book bb-login-book-4"><small>Rekayasa PL</small></div>
+                <div class="bb-login-book bb-login-book-5"><small>AI</small></div>
+            </div>
+        </section>
+
+        <section class="bb-login-form-wrap">
+            <div class="bb-login-tabs">
+                <a href="<?= url('login/') ?>?role=anggota" class="<?= $roleTab === 'anggota' ? 'active' : '' ?>">Anggota</a>
+                <a href="<?= url('login/') ?>?role=admin" class="<?= $roleTab === 'admin' ? 'active' : '' ?>">Petugas</a>
+            </div>
+
+            <h2>Masuk ke akunmu</h2>
+
             <?php if ($flash): ?>
-                <div class="mb-4 px-3.5 py-2.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-800 text-xs">
+                <div class="bb-login-message bb-login-message-info">
                     <?= e($flash['message']) ?>
                 </div>
             <?php endif; ?>
 
             <?php if ($initMessage): ?>
-                <div class="mb-4 px-3.5 py-2.5 rounded-lg text-xs border <?= $initSuccess ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-800' ?>">
+                <div class="bb-login-message <?= $initSuccess ? 'bb-login-message-success' : 'bb-login-message-danger' ?>">
                     <?= e($initMessage) ?>
                 </div>
             <?php endif; ?>
 
             <?php if (!$pdo): ?>
-                <div class="mb-5 p-3.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-2.5">
-                    <p class="font-semibold">Database belum tersedia</p>
-                    <p class="leading-relaxed text-amber-800">Pastikan MySQL aktif di Laragon, lalu klik tombol di bawah untuk memuat database awal.</p>
+                <div class="bb-login-message bb-login-message-warning">
+                    <strong>Database belum tersedia</strong>
+                    <p>Pastikan MySQL aktif di Laragon, lalu muat database awal.</p>
                     <form method="post">
                         <input type="hidden" name="action" value="init_db">
-                        <button type="submit" class="inst-btn inst-btn-accent w-full text-xs py-2">
-                            Muat Database Awal
-                        </button>
+                        <button type="submit" class="inst-btn inst-btn-accent">Muat Database Awal</button>
                     </form>
                 </div>
             <?php endif; ?>
 
             <?php if ($loginError): ?>
-                <div class="mb-4 px-3.5 py-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
+                <div class="bb-login-message bb-login-message-danger">
                     <?= e($loginError) ?>
                 </div>
             <?php endif; ?>
 
-            <form method="post" class="space-y-4">
+            <form method="post" class="bb-login-form">
                 <input type="hidden" name="action" value="login">
                 <input type="hidden" name="login_role" value="<?= e($roleTab) ?>">
 
                 <div>
                     <label for="identifier" class="inst-label">
-                        <?= $roleTab === 'admin' ? 'Username Petugas' : 'Email atau ID Anggota' ?>
+                        <?= $roleTab === 'admin' ? 'Username Petugas' : 'ID Anggota atau Email' ?>
                     </label>
                     <input type="text"
                            id="identifier"
@@ -170,22 +168,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'login
                            placeholder="<?= $roleTab === 'admin' ? 'Masukkan username petugas' : 'Contoh: AGT002 atau email Anda' ?>"
                            autofocus
                            required
-                           class="inst-input py-2.5">
+                           class="inst-input">
                 </div>
 
                 <div>
                     <label for="password" class="inst-label">Password</label>
-                    <div class="relative">
+                    <div class="bb-login-password">
                         <input type="password"
                                id="password"
                                name="password"
                                placeholder="Masukkan password"
                                required
-                               class="inst-input py-2.5 pr-10">
+                               class="inst-input">
                         <button type="button"
                                 onclick="togglePassword()"
-                                aria-label="Tampilkan password"
-                                class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-slate-600 transition">
+                                aria-label="Tampilkan password">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
                                 <circle cx="12" cy="12" r="3"/>
@@ -194,30 +191,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'login
                     </div>
                 </div>
 
-                <div class="pt-1">
-                    <button type="submit" class="inst-btn inst-btn-primary w-full py-2.5 text-sm">
-                        Masuk
-                    </button>
-                </div>
+                <button type="submit" class="inst-btn inst-btn-primary bb-login-submit">Masuk</button>
             </form>
 
             <?php if ($roleTab === 'anggota'): ?>
-                <div class="mt-5 pt-4 border-t border-slate-100 text-center text-xs text-slate-500">
-                    Belum punya akun anggota?
-                    <a href="<?= url('daftar/') ?>" class="font-semibold text-blue-600 hover:underline ml-1">Daftar Akun Baru</a>
-                </div>
+                <p class="bb-login-register">Belum punya akun? <a href="<?= url('daftar/') ?>"><b>Daftar dulu, gratis</b></a></p>
             <?php endif; ?>
-        </div>
 
-        <div class="text-center mt-5 space-y-2">
-            <a href="<?= url('beranda/') ?>" class="inline-block text-xs font-medium text-slate-500 hover:text-slate-800 transition">
-                &larr; Kembali ke Website Pengunjung
-            </a>
-            <p class="text-xs text-slate-400">
-                &copy; <?= date('Y') ?> Perpustakaan FTII UHAMKA &middot; Kelompok 2
-            </p>
-        </div>
-    </div>
+            <a href="<?= url('beranda/') ?>" class="bb-login-back">&larr; Kembali ke Website Pengunjung</a>
+            <p class="bb-login-copyright">&copy; <?= date('Y') ?> Perpustakaan FTII UHAMKA &middot; Kelompok 2</p>
+        </section>
+    </main>
 
     <script>
         function togglePassword() {
@@ -225,5 +209,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'login
             input.type = input.type === 'password' ? 'text' : 'password';
         }
     </script>
+    <script src="<?= url('assets/js/motion.js') ?>" defer></script>
 </body>
 </html>

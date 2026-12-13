@@ -10,7 +10,10 @@ sbd-kelompok2/
 ├── .gitignore                    # Mengabaikan .env & berkas sementara
 ├── .htaccess                     # Proteksi akses publik ke .env
 ├── assets/
-│   └── css/style.css             # Sistem desain BookBase
+│   ├── css/style.css             # Sistem desain BookBase
+│   ├── js/motion.js              # Motion aksesibel berbasis IntersectionObserver
+│   └── img/ftii-uhamka.webp      # Logo FTII UHAMKA
+├── foto_team/                    # Foto anggota tim untuk halaman beranda
 ├── config/
 │   └── database.php              # Koneksi PDO & parser .env
 ├── database/
@@ -35,3 +38,33 @@ sbd-kelompok2/
     ├── anggota/index.php         # CRUD Anggota & Tarif Denda
     ├── arsip/index.php           # Log Arsip Trigger (Q19) & Jadwal Piket
     └── query/index.php           # Verifikasi Interaktif Query Q1–Q20
+```
+
+## Jalankan Lokal
+
+1. Aktifkan MySQL melalui XAMPP atau Laragon.
+2. Salin `.env.example` menjadi `.env`, lalu sesuaikan kredensial database bila diperlukan.
+3. Jalankan PHP dari root proyek:
+
+```powershell
+C:\xampp\php\php.exe -S 127.0.0.1:8080 -t .
+```
+
+4. Buka `http://127.0.0.1:8080/`.
+5. Jika database belum diinisialisasi, gunakan tombol **Muat Database Awal** pada halaman yang tersedia.
+
+Default lokal aplikasi memakai:
+
+- Host: `127.0.0.1`
+- Port: `3306`
+- Database: `praktikum_sbd_kel2`
+- User: `root`
+
+Jangan commit `.env` atau kredensial nyata ke repository.
+
+## Struktur dan Kontribusi
+
+- `config/database.php` dan `database/*.sql` menjadi tanggung jawab konfigurasi database; jangan mengubah schema tanpa koordinasi tim.
+- `includes/` berisi layout dan komponen bersama.
+- Folder beranda, katalog, layanan, login, daftar, member, dan admin memuat halaman aplikasi.
+- `Paket-Referensi-Mockup-BookBase/` hanya dipakai sebagai referensi desain dan sudah diabaikan oleh Git.
