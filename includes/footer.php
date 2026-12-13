@@ -206,6 +206,7 @@
         });
     </script>
 
+    <script src="<?= url('assets/js/motion.js') ?>" defer></script>
 </body>
 </html>
 
