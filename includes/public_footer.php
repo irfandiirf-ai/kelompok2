@@ -8,26 +8,26 @@
     ?>
     <nav class="bb-bottom-nav lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-[#e5eaf2] shadow-[0_-6px_24px_rgba(11,27,61,0.06)] px-1.5 pt-1.5 pb-2" aria-label="Navigasi utama mobile">
         <div class="bb-bottom-nav-grid grid grid-cols-5 items-center max-w-[560px] mx-auto gap-0.5">
-            <a href="<?= url('beranda/') ?>" class="bb-bnav-item flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl <?= $navNow === 'beranda' ? 'active text-[#0061ff]' : 'text-[#7b8798]' ?>">
-                <span class="bb-bnav-icon w-11 h-7 rounded-full flex items-center justify-center relative <?= $navNow === 'beranda' ? 'bg-[#eef4ff] text-[#0061ff]' : '' ?>">
+            <a href="<?= url('beranda/') ?>" class="bb-bnav-item flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl <?= $navNow === 'beranda' ? 'active' : 'text-[#7b8798]' ?>" <?= $navNow === 'beranda' ? 'style="color:#062B55!important"' : '' ?>>
+                <span class="bb-bnav-icon w-11 h-7 rounded-full flex items-center justify-center relative <?= $navNow === 'beranda' ? 'bb-bnav-icon-active' : '' ?>" <?= $navNow === 'beranda' ? 'style="background:#FFD84D!important;color:#062B55!important"' : '' ?>>
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
                     </svg>
                 </span>
-                <span class="bb-bnav-label text-[10.5px] leading-tight truncate max-w-full <?= $navNow === 'beranda' ? 'font-bold' : 'font-medium' ?>">Jelajahi</span>
+                <span class="bb-bnav-label text-[10.5px] leading-tight truncate max-w-full <?= $navNow === 'beranda' ? 'font-bold' : 'font-medium' ?>" <?= $navNow === 'beranda' ? 'style="color:#062B55!important"' : '' ?>>Jelajahi</span>
             </a>
 
-            <a href="<?= url('katalog/') ?>" class="bb-bnav-item flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl <?= $navNow === 'katalog' ? 'active text-[#0061ff]' : 'text-[#7b8798]' ?>">
-                <span class="bb-bnav-icon w-11 h-7 rounded-full flex items-center justify-center relative <?= $navNow === 'katalog' ? 'bg-[#eef4ff] text-[#0061ff]' : '' ?>">
+            <a href="<?= url('katalog/') ?>" class="bb-bnav-item flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl <?= $navNow === 'katalog' ? 'active' : 'text-[#7b8798]' ?>" <?= $navNow === 'katalog' ? 'style="color:#062B55!important"' : '' ?>>
+                <span class="bb-bnav-icon w-11 h-7 rounded-full flex items-center justify-center relative <?= $navNow === 'katalog' ? 'bb-bnav-icon-active' : '' ?>" <?= $navNow === 'katalog' ? 'style="background:#FFD84D!important;color:#062B55!important"' : '' ?>>
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>
                     </svg>
                 </span>
-                <span class="bb-bnav-label text-[10.5px] leading-tight truncate max-w-full <?= $navNow === 'katalog' ? 'font-bold' : 'font-medium' ?>">Katalog</span>
+                <span class="bb-bnav-label text-[10.5px] leading-tight truncate max-w-full <?= $navNow === 'katalog' ? 'font-bold' : 'font-medium' ?>" <?= $navNow === 'katalog' ? 'style="color:#062B55!important"' : '' ?>>Katalog</span>
             </a>
 
-            <a href="<?= url('member/dashboard/') ?>" class="bb-bnav-item flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl <?= $navNow === 'pustaka' ? 'active text-[#0061ff]' : 'text-[#7b8798]' ?>">
-                <span class="bb-bnav-icon w-11 h-7 rounded-full flex items-center justify-center relative <?= $navNow === 'pustaka' ? 'bg-[#eef4ff] text-[#0061ff]' : '' ?>">
+            <a href="<?= url('member/dashboard/') ?>" class="bb-bnav-item flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl <?= $navNow === 'pustaka' ? 'active' : 'text-[#7b8798]' ?>" <?= $navNow === 'pustaka' ? 'style="color:#062B55!important"' : '' ?>>
+                <span class="bb-bnav-icon w-11 h-7 rounded-full flex items-center justify-center relative <?= $navNow === 'pustaka' ? 'bb-bnav-icon-active' : '' ?>" <?= $navNow === 'pustaka' ? 'style="background:#FFD84D!important;color:#062B55!important"' : '' ?>>
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
                     </svg>
@@ -35,27 +35,27 @@
                         <span class="bb-bnav-badge absolute -top-0.5 right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center ring-2 ring-white"><?= (int) $notifCount ?></span>
                     <?php endif; ?>
                 </span>
-                <span class="bb-bnav-label text-[10.5px] leading-tight truncate max-w-full <?= $navNow === 'pustaka' ? 'font-bold' : 'font-medium' ?>">Pustaka</span>
+                <span class="bb-bnav-label text-[10.5px] leading-tight truncate max-w-full <?= $navNow === 'pustaka' ? 'font-bold' : 'font-medium' ?>" <?= $navNow === 'pustaka' ? 'style="color:#062B55!important"' : '' ?>>Pustaka</span>
             </a>
 
-            <a href="<?= url('member/riwayat/') ?>" class="bb-bnav-item flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl <?= $navNow === 'riwayat' ? 'active text-[#0061ff]' : 'text-[#7b8798]' ?>">
-                <span class="bb-bnav-icon w-11 h-7 rounded-full flex items-center justify-center relative <?= $navNow === 'riwayat' ? 'bg-[#eef4ff] text-[#0061ff]' : '' ?>">
+            <a href="<?= url('member/riwayat/') ?>" class="bb-bnav-item flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl <?= $navNow === 'riwayat' ? 'active' : 'text-[#7b8798]' ?>" <?= $navNow === 'riwayat' ? 'style="color:#062B55!important"' : '' ?>>
+                <span class="bb-bnav-icon w-11 h-7 rounded-full flex items-center justify-center relative <?= $navNow === 'riwayat' ? 'bb-bnav-icon-active' : '' ?>" <?= $navNow === 'riwayat' ? 'style="background:#FFD84D!important;color:#062B55!important"' : '' ?>>
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/>
                     </svg>
                 </span>
-                <span class="bb-bnav-label text-[10.5px] leading-tight truncate max-w-full <?= $navNow === 'riwayat' ? 'font-bold' : 'font-medium' ?>">Riwayat</span>
+                <span class="bb-bnav-label text-[10.5px] leading-tight truncate max-w-full <?= $navNow === 'riwayat' ? 'font-bold' : 'font-medium' ?>" <?= $navNow === 'riwayat' ? 'style="color:#062B55!important"' : '' ?>>Riwayat</span>
             </a>
 
             <button type="button"
                     onclick="bbOpenSheet('bbMobileAccountSheet', 'bbMobileAccountBackdrop')"
-                    class="bb-bnav-item flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl <?= $isAccountSheetActive ? 'active text-[#0061ff]' : 'text-[#7b8798]' ?>">
-                <span class="bb-bnav-icon w-11 h-7 rounded-full flex items-center justify-center relative <?= $isAccountSheetActive ? 'bg-[#eef4ff] text-[#0061ff]' : '' ?>">
+                    class="bb-bnav-item flex flex-col items-center justify-center gap-0.5 py-1 px-0.5 rounded-xl <?= $isAccountSheetActive ? 'active' : 'text-[#7b8798]' ?>" <?= $isAccountSheetActive ? 'style="color:#062B55!important"' : '' ?>>
+                <span class="bb-bnav-icon w-11 h-7 rounded-full flex items-center justify-center relative <?= $isAccountSheetActive ? 'bb-bnav-icon-active' : '' ?>" <?= $isAccountSheetActive ? 'style="background:#FFD84D!important;color:#062B55!important"' : '' ?>>
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
                     </svg>
                 </span>
-                <span class="bb-bnav-label text-[10.5px] leading-tight truncate max-w-full <?= $isAccountSheetActive ? 'font-bold' : 'font-medium' ?>">Akun</span>
+                <span class="bb-bnav-label text-[10.5px] leading-tight truncate max-w-full <?= $isAccountSheetActive ? 'font-bold' : 'font-medium' ?>" <?= $isAccountSheetActive ? 'style="color:#062B55!important"' : '' ?>>Akun</span>
             </button>
         </div>
     </nav>
