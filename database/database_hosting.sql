@@ -45,6 +45,7 @@ CREATE TABLE tarif_denda (
 CREATE TABLE anggota (
     id_anggota       VARCHAR(12)  NOT NULL,
     nama_anggota     VARCHAR(100) NOT NULL,
+    no_induk         VARCHAR(20)  NULL,
     email            VARCHAR(100) NOT NULL,
     password_hash    VARCHAR(255) NOT NULL,
     no_telepon       VARCHAR(20)  NULL,
@@ -55,6 +56,7 @@ CREATE TABLE anggota (
     id_perekomendasi VARCHAR(12)  NULL,
     PRIMARY KEY (id_anggota),
     CONSTRAINT uq_anggota_email UNIQUE (email),
+    CONSTRAINT uq_anggota_no_induk UNIQUE (no_induk),
     CONSTRAINT fk_anggota_tarif
         FOREIGN KEY (jenis_anggota) REFERENCES tarif_denda (jenis_anggota)
         ON UPDATE CASCADE

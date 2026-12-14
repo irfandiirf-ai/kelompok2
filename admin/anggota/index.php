@@ -261,6 +261,10 @@ require_once dirname(__DIR__, 2) . '/includes/header.php';
                         <td>
                             <span class="inst-badge inst-badge-navy"><?= e($ag['jenis_anggota']) ?></span>
                             <span class="ml-1 font-semibold text-xs text-slate-700"><?= e($ag['kd_fakultas']) ?></span>
+                            <?php if (!empty($ag['no_induk'])): ?>
+                                <?php $labelInduk = ['mahasiswa' => 'NIM', 'dosen' => 'NIDN', 'tendik' => 'NITK'][$ag['jenis_anggota']] ?? 'No. Induk'; ?>
+                                <div class="text-xs text-slate-500 mt-1"><?= $labelInduk ?>: <span class="font-mono-code"><?= e($ag['no_induk']) ?></span></div>
+                            <?php endif; ?>
                         </td>
                         <td class="text-xs text-slate-700">
                             <?php if ($ag['nama_perekomendasi']): ?>

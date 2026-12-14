@@ -10,15 +10,28 @@ $dbErr = null;
 $pdo = getDb($dbErr);
 $error = null;
 
-$tarifList = [];
+/**
+ * Golongan yang boleh mendaftar mandiri beserta nomor induk wajibnya.
+ * pola: regex validasi nomor induk (hanya angka).
+ */
+$jenisDaftar = [
+    'mahasiswa' => ['label' => 'Mahasiswa', 'induk' => 'NIM',  'nama' => 'Nomor Induk Mahasiswa',       'pola' => '/^\d{8,15}$/', 'hint' => '8–15 digit angka'],
+    'dosen'     => ['label' => 'Dosen',     'induk' => 'NIDN', 'nama' => 'Nomor Induk Dosen Nasional',  'pola' => '/^\d{10}$/',   'hint' => '10 digit angka'],
+    'tendik'    => ['label' => 'Tendik',    'induk' => 'NITK', 'nama' => 'Nomor Induk Tenaga Kependidikan', 'pola' => '/^\d{6,20}$/', 'hint' => '6–20 digit angka'],
+];
+
+$tarifMap = [];
 $nextIdAnggota = 'AGT009';
 if ($pdo) {
-    $tarifList = $pdo->query('SELECT * FROM tarif_denda ORDER BY masa_pinjam_hari DESC')->fetchAll();
+    foreach ($pdo->query('SELECT * FROM tarif_denda')->fetchAll() as $t) {
+        $tarifMap[$t['jenis_anggota']] = $t;
+    }
     $nextIdAnggota = generateNextIdAnggota($pdo);
 }
 
 $old = [
     'nama_anggota'  => '',
+    'no_induk'      => '',
     'email'         => '',
     'no_telepon'    => '',
     'jenis_anggota' => 'mahasiswa',
@@ -35,8 +48,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$pdo) {
         $error = 'Database belum siap. Silakan muat database awal pada halaman login.';
+    } elseif (!isset($jenisDaftar[$old['jenis_anggota']])) {
+        $error = 'Pendaftaran hanya dibuka untuk Mahasiswa, Dosen, dan Tendik.';
     } elseif ($old['nama_anggota'] === '' || $old['email'] === '' || $old['kd_fakultas'] === '') {
         $error = 'Nama lengkap, email, dan fakultas wajib diisi.';
+    } elseif ($old['no_induk'] === '') {
+        $error = $jenisDaftar[$old['jenis_anggota']]['induk'] . ' wajib diisi untuk pendaftar ' . $jenisDaftar[$old['jenis_anggota']]['label'] . '.';
+    } elseif (!preg_match($jenisDaftar[$old['jenis_anggota']]['pola'], $old['no_induk'])) {
+        $error = $jenisDaftar[$old['jenis_anggota']]['induk'] . ' tidak valid (' . $jenisDaftar[$old['jenis_anggota']]['hint'] . ').';
     } elseif (strlen($password) < 6) {
         $error = 'Password minimal terdiri dari 6 karakter.';
     } elseif ($password !== $confirm) {
@@ -47,12 +66,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $tglDaftar = date('Y-m-d');
 
             $st = $pdo->prepare('
-                INSERT INTO anggota (id_anggota, nama_anggota, email, password_hash, no_telepon, jenis_anggota, kd_fakultas, alamat, tgl_daftar, id_perekomendasi)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)
+                INSERT INTO anggota (id_anggota, nama_anggota, no_induk, email, password_hash, no_telepon, jenis_anggota, kd_fakultas, alamat, tgl_daftar, id_perekomendasi)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)
             ');
             $st->execute([
                 $idBaru,
                 $old['nama_anggota'],
+                $old['no_induk'],
                 strtolower($old['email']),
                 password_hash($password, PASSWORD_BCRYPT),
                 $old['no_telepon'] !== '' ? $old['no_telepon'] : null,
@@ -77,7 +97,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: ' . $redirect);
             exit;
         } catch (PDOException $e) {
-            if (str_contains($e->getMessage(), 'uq_anggota_email') || str_contains($e->getMessage(), 'Duplicate')) {
+            if (str_contains($e->getMessage(), 'uq_anggota_no_induk')) {
+                $error = $jenisDaftar[$old['jenis_anggota']]['induk'] . ' tersebut sudah terdaftar sebagai anggota. Silakan masuk.';
+            } elseif (str_contains($e->getMessage(), 'uq_anggota_email') || str_contains($e->getMessage(), 'Duplicate')) {
                 $error = 'Email tersebut sudah terdaftar sebagai anggota. Silakan masuk.';
             } else {
                 $error = 'Gagal mendaftar: ' . $e->getMessage();
@@ -126,29 +148,36 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
                 </div>
 
                 <div>
-                    <label class="inst-label">No. Telepon (Opsional)</label>
-                    <input type="text" name="no_telepon" maxlength="20"
-                           value="<?= e($old['no_telepon']) ?>" placeholder="0812xxxxxxxx"
+                    <label class="inst-label">Jenis Keanggotaan</label>
+                    <select name="jenis_anggota" id="jenis_anggota" required class="inst-select">
+                        <?php foreach ($jenisDaftar as $jk => $jd): ?>
+                            <option value="<?= e($jk) ?>"
+                                    data-induk="<?= e($jd['induk']) ?>"
+                                    data-nama="<?= e($jd['nama']) ?>"
+                                    data-hint="<?= e($jd['hint']) ?>"
+                                    data-pola="<?= e(trim($jd['pola'], '/')) ?>"
+                                    <?= $old['jenis_anggota'] === $jk ? 'selected' : '' ?>>
+                                <?= e($jd['label']) ?><?= isset($tarifMap[$jk]) ? ' (Pinjam ' . (int) $tarifMap[$jk]['masa_pinjam_hari'] . ' hari)' : '' ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+
+                <?php $jdAktif = $jenisDaftar[$old['jenis_anggota']] ?? $jenisDaftar['mahasiswa']; ?>
+                <div>
+                    <label class="inst-label" id="no_induk_label"><?= e($jdAktif['induk']) ?> (<?= e($jdAktif['nama']) ?>)</label>
+                    <input type="text" name="no_induk" id="no_induk" maxlength="20" required
+                           inputmode="numeric" pattern="<?= e(trim($jdAktif['pola'], '/')) ?>"
+                           value="<?= e($old['no_induk']) ?>" placeholder="Masukkan <?= e($jdAktif['induk']) ?> (<?= e($jdAktif['hint']) ?>)"
+                           title="<?= e($jdAktif['hint']) ?>"
                            class="inst-input">
                 </div>
 
                 <div>
-                    <label class="inst-label">Jenis Keanggotaan</label>
-                    <select name="jenis_anggota" required class="inst-select">
-                        <?php if (!empty($tarifList)): ?>
-                            <?php foreach ($tarifList as $t): ?>
-                                <option value="<?= e($t['jenis_anggota']) ?>" <?= $old['jenis_anggota'] === $t['jenis_anggota'] ? 'selected' : '' ?>>
-                                    <?= ucfirst(e($t['jenis_anggota'])) ?> (Pinjam <?= (int) $t['masa_pinjam_hari'] ?> hari)
-                                </option>
-                            <?php endforeach; ?>
-                        <?php else: ?>
-                            <option value="mahasiswa">Mahasiswa</option>
-                            <option value="dosen">Dosen</option>
-                            <option value="tendik">Tendik</option>
-                            <option value="alumni">Alumni</option>
-                            <option value="tamu">Tamu</option>
-                        <?php endif; ?>
-                    </select>
+                    <label class="inst-label">No. Telepon (Opsional)</label>
+                    <input type="text" name="no_telepon" maxlength="20"
+                           value="<?= e($old['no_telepon']) ?>" placeholder="0812xxxxxxxx"
+                           class="inst-input">
                 </div>
 
                 <div>
@@ -160,17 +189,17 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
                     </select>
                 </div>
 
-                <div>
-                    <label class="inst-label">Password</label>
-                    <input type="password" name="password" minlength="6" required
-                           placeholder="Minimal 6 karakter" class="inst-input">
-                </div>
-
                 <div class="bb-register-address">
                     <label class="inst-label">Alamat Lengkap</label>
                     <input type="text" name="alamat" maxlength="200" required
                            value="<?= e($old['alamat']) ?>" placeholder="Alamat tempat tinggal saat ini"
                            class="inst-input">
+                </div>
+
+                <div>
+                    <label class="inst-label">Password</label>
+                    <input type="password" name="password" minlength="6" required
+                           placeholder="Minimal 6 karakter" class="inst-input">
                 </div>
 
                 <div>
@@ -196,5 +225,21 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
         </aside>
     </div>
 </main>
+
+<script>
+(function () {
+    var sel = document.getElementById('jenis_anggota');
+    var input = document.getElementById('no_induk');
+    var label = document.getElementById('no_induk_label');
+    if (!sel || !input || !label) return;
+    sel.addEventListener('change', function () {
+        var opt = sel.options[sel.selectedIndex];
+        label.textContent = opt.dataset.induk + ' (' + opt.dataset.nama + ')';
+        input.placeholder = 'Masukkan ' + opt.dataset.induk + ' (' + opt.dataset.hint + ')';
+        input.pattern = opt.dataset.pola;
+        input.title = opt.dataset.hint;
+    });
+})();
+</script>
 
 <?php require_once dirname(__DIR__) . '/includes/public_footer.php'; ?>
