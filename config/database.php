@@ -128,6 +128,12 @@ function getDb(?string &$errorMsg = null): ?PDO
             $conn->exec("ALTER TABLE anggota ADD COLUMN password_hash VARCHAR(255) NOT NULL DEFAULT '{$defaultMemberHash}' AFTER email");
         }
 
+        // Kompatibilitas otomatis kolom no_induk (NIM / NIDN / NITK) pada tabel anggota
+        $colInduk = $conn->query("SHOW COLUMNS FROM anggota LIKE 'no_induk'")->fetch();
+        if (!$colInduk) {
+            $conn->exec("ALTER TABLE anggota ADD COLUMN no_induk VARCHAR(20) NULL AFTER nama_anggota, ADD CONSTRAINT uq_anggota_no_induk UNIQUE (no_induk)");
+        }
+
         $pdo = $conn;
         return $pdo;
     } catch (PDOException $e) {

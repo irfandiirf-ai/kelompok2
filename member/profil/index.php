@@ -24,6 +24,13 @@ require dirname(__DIR__, 2) . '/includes/public_header.php';
                     <label class="inst-label">Tanggal Daftar</label>
                     <input type="text" value="<?= formatTanggal($profil['tgl_daftar']) ?>" readonly class="inst-input">
                 </div>
+                <?php if (!empty($profil['no_induk'])): ?>
+                    <?php $labelInduk = ['mahasiswa' => 'NIM', 'dosen' => 'NIDN', 'tendik' => 'NITK'][$profil['jenis_anggota']] ?? 'No. Induk'; ?>
+                    <div class="sm:col-span-2">
+                        <label class="inst-label"><?= $labelInduk ?></label>
+                        <input type="text" value="<?= e($profil['no_induk']) ?>" readonly class="inst-input font-mono-code">
+                    </div>
+                <?php endif; ?>
                 <div class="sm:col-span-2">
                     <label class="inst-label">Nama Lengkap</label>
                     <input type="text" name="nama_anggota" maxlength="100" required value="<?= e($profil['nama_anggota']) ?>" class="inst-input">
