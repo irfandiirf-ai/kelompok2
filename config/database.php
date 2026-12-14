@@ -160,6 +160,44 @@ function getDb(?string &$errorMsg = null): ?PDO
             }
         }
 
+        // Golongan alumni & tamu dihapus; diganti mahasiswa_s2 & mahasiswa_s3 (tarif_denda tetap 5 baris)
+        $tipeJenis = (string) ($conn->query("SHOW COLUMNS FROM tarif_denda LIKE 'jenis_anggota'")->fetch()['Type'] ?? '');
+        if (str_contains($tipeJenis, "'alumni'") || !str_contains($tipeJenis, "'mahasiswa_s3'")) {
+            $enumSementara = "ENUM('mahasiswa','mahasiswa_s2','mahasiswa_s3','dosen','tendik','alumni','tamu')";
+            $enumFinal     = "ENUM('mahasiswa','mahasiswa_s2','mahasiswa_s3','dosen','tendik')";
+            $adaFk = static fn (): bool => (bool) $conn->query("
+                SELECT 1 FROM information_schema.TABLE_CONSTRAINTS
+                WHERE CONSTRAINT_SCHEMA = DATABASE() AND TABLE_NAME = 'anggota'
+                  AND CONSTRAINT_NAME = 'fk_anggota_tarif' AND CONSTRAINT_TYPE = 'FOREIGN KEY'
+            ")->fetchColumn();
+            // ENUM pada kolom ber-FOREIGN KEY tidak bisa diubah: lepas FK dulu, pasang lagi di akhir
+            if ($adaFk()) {
+                $conn->exec('ALTER TABLE anggota DROP FOREIGN KEY fk_anggota_tarif');
+            }
+            try {
+                $conn->exec("ALTER TABLE tarif_denda MODIFY jenis_anggota {$enumSementara} NOT NULL");
+                $conn->exec("ALTER TABLE anggota MODIFY jenis_anggota {$enumSementara} NOT NULL");
+                $conn->exec("
+                    INSERT IGNORE INTO tarif_denda (jenis_anggota, tarif_per_hari, masa_pinjam_hari, maks_denda) VALUES
+                    ('mahasiswa_s2', 2000.00, 10, 50000.00),
+                    ('mahasiswa_s3', 1500.00, 14, 45000.00)
+                ");
+                // Anggota lama bergolongan alumni/tamu dipindah ke mahasiswa agar tidak ada data yatim
+                $conn->exec("UPDATE anggota SET jenis_anggota = 'mahasiswa' WHERE jenis_anggota IN ('alumni', 'tamu')");
+                $conn->exec("DELETE FROM tarif_denda WHERE jenis_anggota IN ('alumni', 'tamu')");
+                $conn->exec("ALTER TABLE tarif_denda MODIFY jenis_anggota {$enumFinal} NOT NULL");
+                $conn->exec("ALTER TABLE anggota MODIFY jenis_anggota {$enumFinal} NOT NULL");
+            } finally {
+                if (!$adaFk()) {
+                    $conn->exec('
+                        ALTER TABLE anggota ADD CONSTRAINT fk_anggota_tarif
+                        FOREIGN KEY (jenis_anggota) REFERENCES tarif_denda (jenis_anggota)
+                        ON UPDATE CASCADE ON DELETE RESTRICT
+                    ');
+                }
+            }
+        }
+
         $pdo = $conn;
         return $pdo;
     } catch (PDOException $e) {

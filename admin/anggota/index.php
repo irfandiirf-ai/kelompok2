@@ -75,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 (float) $_POST['maks_denda'],
                 $_POST['jenis_anggota'],
             ]);
-            setFlash('success', 'Ketentuan tarif denda golongan ' . $_POST['jenis_anggota'] . ' berhasil diperbarui.');
+            setFlash('success', 'Ketentuan tarif denda golongan ' . labelJenis($_POST['jenis_anggota']) . ' berhasil diperbarui.');
         }
     } catch (PDOException $e) {
         if (str_contains($e->getMessage(), 'uq_anggota_no_induk')) {
@@ -156,7 +156,7 @@ require_once dirname(__DIR__, 2) . '/includes/header.php';
                     <?php foreach ($daftarTarif as $t): ?>
                         <?php if (!isset($jenisIzin[$t['jenis_anggota']])) continue; ?>
                         <option value="<?= e($t['jenis_anggota']) ?>" data-induk="<?= e($jenisIzin[$t['jenis_anggota']]['induk']) ?>" <?= ($editAnggota['jenis_anggota'] ?? 'mahasiswa') === $t['jenis_anggota'] ? 'selected' : '' ?>>
-                            <?= ucfirst(e($t['jenis_anggota'])) ?> (Maks. <?= (int) $t['masa_pinjam_hari'] ?> hari)
+                            <?= e(labelJenis($t['jenis_anggota'])) ?> (Maks. <?= (int) $t['masa_pinjam_hari'] ?> hari)
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -227,7 +227,7 @@ require_once dirname(__DIR__, 2) . '/includes/header.php';
                             <form method="post">
                                 <input type="hidden" name="action" value="update_tarif">
                                 <input type="hidden" name="jenis_anggota" value="<?= e($t['jenis_anggota']) ?>">
-                                <td class="font-bold uppercase text-xs text-[#0b2545] align-middle"><?= e($t['jenis_anggota']) ?></td>
+                                <td class="font-bold uppercase text-xs text-[#0b2545] align-middle"><?= e(labelJenis($t['jenis_anggota'])) ?></td>
                                 <td>
                                     <input type="number" step="500" min="0" name="tarif_per_hari" value="<?= (float) $t['tarif_per_hari'] ?>"
                                            class="inst-input py-1 px-2 text-xs w-20 font-mono-code">
@@ -283,7 +283,7 @@ require_once dirname(__DIR__, 2) . '/includes/header.php';
                             </div>
                         </td>
                         <td>
-                            <span class="inst-badge inst-badge-navy"><?= e($ag['jenis_anggota']) ?></span>
+                            <span class="inst-badge inst-badge-navy"><?= e(labelJenis($ag['jenis_anggota'])) ?></span>
                             <span class="ml-1 font-semibold text-xs text-slate-700"><?= e($ag['kd_fakultas']) ?></span>
                             <?php if (!empty($ag['no_induk'])): ?>
                                 <div class="text-xs text-slate-500 mt-1"><?= labelNoInduk($ag['jenis_anggota']) ?>: <span class="font-mono-code"><?= e($ag['no_induk']) ?></span></div>

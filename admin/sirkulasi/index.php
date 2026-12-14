@@ -260,7 +260,7 @@ require_once dirname(__DIR__, 2) . '/includes/header.php';
             <select name="id_anggota" required class="inst-select">
                 <?php foreach ($anggotaList as $ag): ?>
                     <option value="<?= e($ag['id_anggota']) ?>">
-                        <?= e($ag['id_anggota']) ?> — <?= e($ag['nama_anggota']) ?> (<?= ucfirst(e($ag['jenis_anggota'])) ?> · Durasi <?= (int) $ag['masa_pinjam_hari'] ?> hari)
+                        <?= e($ag['id_anggota']) ?> — <?= e($ag['nama_anggota']) ?> (<?= e(labelJenis($ag['jenis_anggota'])) ?> · Durasi <?= (int) $ag['masa_pinjam_hari'] ?> hari)
                     </option>
                 <?php endforeach; ?>
             </select>
@@ -354,7 +354,7 @@ require_once dirname(__DIR__, 2) . '/includes/header.php';
                         </td>
                         <td>
                             <div class="font-semibold text-slate-900"><?= e($row['nama_anggota']) ?></div>
-                            <div class="text-[11px] text-slate-500 capitalize"><?= e($row['jenis_anggota']) ?> · Petugas: <?= e($row['nama_petugas']) ?></div>
+                            <div class="text-[11px] text-slate-500 "><?= e(labelJenis($row['jenis_anggota'])) ?> · Petugas: <?= e($row['nama_petugas']) ?></div>
                         </td>
                         <td>
                             <?php if ($row['no_inventaris']): ?>
