@@ -92,7 +92,7 @@
                 <div class="min-w-0 flex-1">
                     <div class="text-sm font-bold text-white truncate"><?= e($loggedMember['nama_anggota']) ?></div>
                     <div class="text-[11px] text-blue-300 font-mono-code">
-                        <?= e($loggedMember['id_anggota']) ?> &middot; <span class="font-sans text-slate-300"><?= e(isset($loggedMember['jenis_anggota']) ? labelJenis($loggedMember['jenis_anggota']) : 'Anggota') ?></span>
+                        <?= e($loggedMember['id_anggota']) ?> &middot; <span class="capitalize font-sans text-slate-300"><?= e($loggedMember['jenis_anggota'] ?? 'Anggota') ?></span>
                     </div>
                 </div>
             </div>
