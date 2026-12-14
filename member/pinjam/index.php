@@ -22,7 +22,7 @@ require dirname(__DIR__, 2) . '/includes/public_header.php';
         <div class="inst-panel-header flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h2 class="text-sm font-bold text-[#0b1b3d]">Pilih Eksemplar Tersedia (Maks. 3 Buku / Transaksi)</h2>
-                <p class="text-xs text-[#7b8798]">Durasi pinjam otomatis <?= (int) $profil['masa_pinjam_hari'] ?> hari sesuai golongan <?= e(labelJenis($profil['jenis_anggota'])) ?></p>
+                <p class="text-xs text-[#7b8798]">Durasi pinjam otomatis <?= (int) $profil['masa_pinjam_hari'] ?> hari sesuai golongan <?= e($profil['jenis_anggota']) ?></p>
             </div>
             <button type="submit" class="inst-btn inst-btn-primary text-xs py-2 px-4">Proses Peminjaman &rarr;</button>
         </div>

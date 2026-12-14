@@ -9,7 +9,7 @@
                 <?= e($profil['id_anggota']) ?>
             </span>
             <h2 class="text-base font-bold text-white mt-2"><?= e($profil['nama_anggota']) ?></h2>
-            <p class="text-xs text-slate-300 mt-0.5"><?= e(labelJenis($profil['jenis_anggota'])) ?> &middot; Fakultas <?= e($profil['kd_fakultas']) ?></p>
+            <p class="text-xs text-slate-300 capitalize mt-0.5"><?= e($profil['jenis_anggota']) ?> &middot; Fakultas <?= e($profil['kd_fakultas']) ?></p>
         </div>
 
         <div class="grid grid-cols-3 text-center mt-6 py-3 border-y border-white/10">

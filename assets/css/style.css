@@ -673,7 +673,7 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; }
 .bb-register-layout { display: grid; grid-template-columns: 2fr 1fr; align-items: start; gap: 24px; }
 .bb-register-form-card { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 32px; }
 .bb-register-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
-.bb-register-id-row, .bb-register-submit, .bb-register-address { grid-column: 1 / -1; }
+.bb-register-id-row, .bb-register-submit { grid-column: 1 / -1; }
 .bb-register-id-row { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--field-bg); color: var(--muted); }
 .bb-register-id-row strong { color: var(--navy-deep); font-family: 'JetBrains Mono', monospace; }
 .bb-register-submit { padding-top: 4px; }
@@ -694,7 +694,7 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; }
     .bb-register-layout { grid-template-columns: 1fr; }
     .bb-register-form-card { padding: 20px 16px; }
     .bb-register-form { grid-template-columns: 1fr; gap: 14px; }
-    .bb-register-id-row, .bb-register-submit, .bb-register-address { grid-column: auto; }
+    .bb-register-id-row, .bb-register-submit { grid-column: auto; }
     .bb-register-benefits { grid-row: 2; }
 }
 
