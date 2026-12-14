@@ -10,15 +10,7 @@ $dbErr = null;
 $pdo = getDb($dbErr);
 $error = null;
 
-/**
- * Golongan yang boleh mendaftar mandiri beserta nomor induk wajibnya.
- * pola: regex validasi nomor induk (hanya angka).
- */
-$jenisDaftar = [
-    'mahasiswa' => ['label' => 'Mahasiswa', 'induk' => 'NIM',  'nama' => 'Nomor Induk Mahasiswa',       'pola' => '/^\d{8,15}$/', 'hint' => '8–15 digit angka'],
-    'dosen'     => ['label' => 'Dosen',     'induk' => 'NIDN', 'nama' => 'Nomor Induk Dosen Nasional',  'pola' => '/^\d{10}$/',   'hint' => '10 digit angka'],
-    'tendik'    => ['label' => 'Tendik',    'induk' => 'NITK', 'nama' => 'Nomor Induk Tenaga Kependidikan', 'pola' => '/^\d{6,20}$/', 'hint' => '6–20 digit angka'],
-];
+$jenisDaftar = jenisAnggotaTerdaftar();
 
 $tarifMap = [];
 $nextIdAnggota = 'AGT009';
@@ -48,14 +40,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$pdo) {
         $error = 'Database belum siap. Silakan muat database awal pada halaman login.';
-    } elseif (!isset($jenisDaftar[$old['jenis_anggota']])) {
-        $error = 'Pendaftaran hanya dibuka untuk Mahasiswa, Dosen, dan Tendik.';
     } elseif ($old['nama_anggota'] === '' || $old['email'] === '' || $old['kd_fakultas'] === '') {
         $error = 'Nama lengkap, email, dan fakultas wajib diisi.';
-    } elseif ($old['no_induk'] === '') {
-        $error = $jenisDaftar[$old['jenis_anggota']]['induk'] . ' wajib diisi untuk pendaftar ' . $jenisDaftar[$old['jenis_anggota']]['label'] . '.';
-    } elseif (!preg_match($jenisDaftar[$old['jenis_anggota']]['pola'], $old['no_induk'])) {
-        $error = $jenisDaftar[$old['jenis_anggota']]['induk'] . ' tidak valid (' . $jenisDaftar[$old['jenis_anggota']]['hint'] . ').';
+    } elseif ($errInduk = validasiNoInduk($old['jenis_anggota'], $old['no_induk'])) {
+        $error = $errInduk;
     } elseif (strlen($password) < 6) {
         $error = 'Password minimal terdiri dari 6 karakter.';
     } elseif ($password !== $confirm) {
@@ -154,8 +142,6 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
                             <option value="<?= e($jk) ?>"
                                     data-induk="<?= e($jd['induk']) ?>"
                                     data-nama="<?= e($jd['nama']) ?>"
-                                    data-hint="<?= e($jd['hint']) ?>"
-                                    data-pola="<?= e(trim($jd['pola'], '/')) ?>"
                                     <?= $old['jenis_anggota'] === $jk ? 'selected' : '' ?>>
                                 <?= e($jd['label']) ?><?= isset($tarifMap[$jk]) ? ' (Pinjam ' . (int) $tarifMap[$jk]['masa_pinjam_hari'] . ' hari)' : '' ?>
                             </option>
@@ -166,10 +152,10 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
                 <?php $jdAktif = $jenisDaftar[$old['jenis_anggota']] ?? $jenisDaftar['mahasiswa']; ?>
                 <div>
                     <label class="inst-label" id="no_induk_label"><?= e($jdAktif['induk']) ?> (<?= e($jdAktif['nama']) ?>)</label>
-                    <input type="text" name="no_induk" id="no_induk" maxlength="20" required
-                           inputmode="numeric" pattern="<?= e(trim($jdAktif['pola'], '/')) ?>"
-                           value="<?= e($old['no_induk']) ?>" placeholder="Masukkan <?= e($jdAktif['induk']) ?> (<?= e($jdAktif['hint']) ?>)"
-                           title="<?= e($jdAktif['hint']) ?>"
+                    <input type="text" name="no_induk" id="no_induk" required
+                           maxlength="10" inputmode="numeric" pattern="<?= e(NO_INDUK_POLA) ?>"
+                           value="<?= e($old['no_induk']) ?>" placeholder="Masukkan <?= e($jdAktif['induk']) ?> (<?= NO_INDUK_HINT ?>)"
+                           title="<?= NO_INDUK_HINT ?>"
                            class="inst-input">
                 </div>
 
@@ -183,7 +169,7 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
                 <div>
                     <label class="inst-label">Fakultas / Unit</label>
                     <select name="kd_fakultas" required class="inst-select">
-                        <?php foreach (['FTII' => 'FTII - Teknik & Informatika', 'FEB' => 'FEB - Ekonomi & Bisnis', 'FKIP' => 'FKIP - Keguruan', 'FFS' => 'FFS - Farmasi & Sains', 'FK' => 'FK - Kedokteran', 'UMUM' => 'UMUM - Luar Kampus'] as $kf => $lbl): ?>
+                        <?php foreach (['FTII' => 'FTII - Teknik & Informatika', 'FEB' => 'FEB - Ekonomi & Bisnis', 'FKIP' => 'FKIP - Keguruan', 'FFS' => 'FFS - Farmasi & Sains', 'FK' => 'FK - Kedokteran'] as $kf => $lbl): ?>
                             <option value="<?= $kf ?>" <?= $old['kd_fakultas'] === $kf ? 'selected' : '' ?>><?= e($lbl) ?></option>
                         <?php endforeach; ?>
                     </select>
@@ -235,9 +221,7 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
     sel.addEventListener('change', function () {
         var opt = sel.options[sel.selectedIndex];
         label.textContent = opt.dataset.induk + ' (' + opt.dataset.nama + ')';
-        input.placeholder = 'Masukkan ' + opt.dataset.induk + ' (' + opt.dataset.hint + ')';
-        input.pattern = opt.dataset.pola;
-        input.title = opt.dataset.hint;
+        input.placeholder = 'Masukkan ' + opt.dataset.induk + ' (<?= NO_INDUK_HINT ?>)';
     });
 })();
 </script>

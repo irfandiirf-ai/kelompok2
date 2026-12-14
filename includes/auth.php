@@ -164,3 +164,43 @@ function e(?string $str): string
 {
     return htmlspecialchars((string) $str, ENT_QUOTES, 'UTF-8');
 }
+
+/**
+ * Golongan anggota yang diizinkan (pendaftaran mandiri maupun input admin)
+ * beserta nomor induk wajibnya. Semua nomor induk berupa 10 digit angka.
+ */
+function jenisAnggotaTerdaftar(): array
+{
+    return [
+        'mahasiswa' => ['label' => 'Mahasiswa', 'induk' => 'NIM',  'nama' => 'Nomor Induk Mahasiswa'],
+        'dosen'     => ['label' => 'Dosen',     'induk' => 'NIDN', 'nama' => 'Nomor Induk Dosen Nasional'],
+        'tendik'    => ['label' => 'Tendik',    'induk' => 'NITK', 'nama' => 'Nomor Induk Tenaga Kependidikan'],
+    ];
+}
+
+const NO_INDUK_POLA = '^\d{10}$';
+const NO_INDUK_HINT = '10 digit angka';
+
+/**
+ * Validasi golongan + nomor induk. Mengembalikan pesan galat, atau null bila valid.
+ */
+function validasiNoInduk(string $jenis, string $noInduk): ?string
+{
+    $daftar = jenisAnggotaTerdaftar();
+    if (!isset($daftar[$jenis])) {
+        return 'Keanggotaan hanya untuk Mahasiswa, Dosen, dan Tendik.';
+    }
+    $induk = $daftar[$jenis]['induk'];
+    if ($noInduk === '') {
+        return "{$induk} wajib diisi untuk golongan {$daftar[$jenis]['label']}.";
+    }
+    if (!preg_match('/' . NO_INDUK_POLA . '/', $noInduk)) {
+        return "{$induk} tidak valid (harus " . NO_INDUK_HINT . ').';
+    }
+    return null;
+}
+
+function labelNoInduk(?string $jenis): string
+{
+    return jenisAnggotaTerdaftar()[$jenis]['induk'] ?? 'No. Induk';
+}
