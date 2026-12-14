@@ -11,15 +11,26 @@ if (!$pdo) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
     try {
+        if (in_array($action, ['add_anggota', 'edit_anggota'], true)) {
+            $noIndukPost = trim($_POST['no_induk'] ?? '');
+            if ($errInduk = validasiNoInduk($_POST['jenis_anggota'] ?? '', $noIndukPost)) {
+                setFlash('error', $errInduk);
+                $back = $action === 'edit_anggota' ? '?edit=' . urlencode($_POST['id_anggota'] ?? '') : '';
+                header('Location: ' . url('admin/anggota/') . $back);
+                exit;
+            }
+        }
+
         if ($action === 'add_anggota') {
             $rawPass = trim($_POST['password_anggota'] ?? '') !== '' ? trim($_POST['password_anggota']) : 'anggota123';
             $stmt = $pdo->prepare('
-                INSERT INTO anggota (id_anggota, nama_anggota, email, password_hash, no_telepon, jenis_anggota, kd_fakultas, alamat, tgl_daftar, id_perekomendasi)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO anggota (id_anggota, nama_anggota, no_induk, email, password_hash, no_telepon, jenis_anggota, kd_fakultas, alamat, tgl_daftar, id_perekomendasi)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ');
             $stmt->execute([
                 strtoupper(trim($_POST['id_anggota'])),
                 trim($_POST['nama_anggota']),
+                $noIndukPost,
                 trim($_POST['email']),
                 password_hash($rawPass, PASSWORD_BCRYPT),
                 trim($_POST['no_telepon']) !== '' ? trim($_POST['no_telepon']) : null,
@@ -33,11 +44,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($action === 'edit_anggota') {
             $stmt = $pdo->prepare('
                 UPDATE anggota
-                SET nama_anggota = ?, email = ?, no_telepon = ?, jenis_anggota = ?, kd_fakultas = ?, alamat = ?, id_perekomendasi = ?
+                SET nama_anggota = ?, no_induk = ?, email = ?, no_telepon = ?, jenis_anggota = ?, kd_fakultas = ?, alamat = ?, id_perekomendasi = ?
                 WHERE id_anggota = ?
             ');
             $stmt->execute([
                 trim($_POST['nama_anggota']),
+                $noIndukPost,
                 trim($_POST['email']),
                 trim($_POST['no_telepon']) !== '' ? trim($_POST['no_telepon']) : null,
                 $_POST['jenis_anggota'],
@@ -66,7 +78,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             setFlash('success', 'Ketentuan tarif denda golongan ' . $_POST['jenis_anggota'] . ' berhasil diperbarui.');
         }
     } catch (PDOException $e) {
-        setFlash('error', 'Pemrosesan data ditolak oleh basis data: ' . $e->getMessage());
+        if (str_contains($e->getMessage(), 'uq_anggota_no_induk')) {
+            setFlash('error', labelNoInduk($_POST['jenis_anggota'] ?? '') . ' ' . trim($_POST['no_induk'] ?? '') . ' sudah dipakai anggota lain.');
+        } else {
+            setFlash('error', 'Pemrosesan data ditolak oleh basis data: ' . $e->getMessage());
+        }
     }
     header('Location: ' . url('admin/anggota/'));
     exit;
@@ -85,6 +101,7 @@ $daftarAnggota = $pdo->query('
 ')->fetchAll();
 
 $daftarTarif = $pdo->query('SELECT * FROM tarif_denda ORDER BY masa_pinjam_hari DESC')->fetchAll();
+$jenisIzin = jenisAnggotaTerdaftar();
 
 $editAnggota = null;
 if (isset($_GET['edit'])) {
@@ -135,13 +152,20 @@ require_once dirname(__DIR__, 2) . '/includes/header.php';
             </div>
             <div>
                 <label class="inst-label">Golongan Keanggotaan</label>
-                <select name="jenis_anggota" class="inst-select">
+                <select name="jenis_anggota" id="jenis_anggota" class="inst-select">
                     <?php foreach ($daftarTarif as $t): ?>
-                        <option value="<?= e($t['jenis_anggota']) ?>" <?= ($editAnggota['jenis_anggota'] ?? 'mahasiswa') === $t['jenis_anggota'] ? 'selected' : '' ?>>
+                        <?php if (!isset($jenisIzin[$t['jenis_anggota']])) continue; ?>
+                        <option value="<?= e($t['jenis_anggota']) ?>" data-induk="<?= e($jenisIzin[$t['jenis_anggota']]['induk']) ?>" <?= ($editAnggota['jenis_anggota'] ?? 'mahasiswa') === $t['jenis_anggota'] ? 'selected' : '' ?>>
                             <?= ucfirst(e($t['jenis_anggota'])) ?> (Maks. <?= (int) $t['masa_pinjam_hari'] ?> hari)
                         </option>
                     <?php endforeach; ?>
                 </select>
+            </div>
+            <div>
+                <label class="inst-label" id="no_induk_label"><?= e(labelNoInduk($editAnggota['jenis_anggota'] ?? 'mahasiswa')) ?> (<?= NO_INDUK_HINT ?>)</label>
+                <input type="text" name="no_induk" id="no_induk" required maxlength="10" inputmode="numeric"
+                       pattern="<?= e(NO_INDUK_POLA) ?>" title="<?= NO_INDUK_HINT ?>" placeholder="10 digit angka"
+                       value="<?= e($editAnggota['no_induk'] ?? '') ?>" class="inst-input font-mono-code">
             </div>
             <div>
                 <label class="inst-label">Kode Fakultas / Unit Asal</label>
@@ -262,8 +286,7 @@ require_once dirname(__DIR__, 2) . '/includes/header.php';
                             <span class="inst-badge inst-badge-navy"><?= e($ag['jenis_anggota']) ?></span>
                             <span class="ml-1 font-semibold text-xs text-slate-700"><?= e($ag['kd_fakultas']) ?></span>
                             <?php if (!empty($ag['no_induk'])): ?>
-                                <?php $labelInduk = ['mahasiswa' => 'NIM', 'dosen' => 'NIDN', 'tendik' => 'NITK'][$ag['jenis_anggota']] ?? 'No. Induk'; ?>
-                                <div class="text-xs text-slate-500 mt-1"><?= $labelInduk ?>: <span class="font-mono-code"><?= e($ag['no_induk']) ?></span></div>
+                                <div class="text-xs text-slate-500 mt-1"><?= labelNoInduk($ag['jenis_anggota']) ?>: <span class="font-mono-code"><?= e($ag['no_induk']) ?></span></div>
                             <?php endif; ?>
                         </td>
                         <td class="text-xs text-slate-700">
@@ -295,5 +318,16 @@ require_once dirname(__DIR__, 2) . '/includes/header.php';
         </table>
     </div>
 </div>
+
+<script>
+(function () {
+    var sel = document.getElementById('jenis_anggota');
+    var label = document.getElementById('no_induk_label');
+    if (!sel || !label) return;
+    sel.addEventListener('change', function () {
+        label.textContent = sel.options[sel.selectedIndex].dataset.induk + ' (<?= NO_INDUK_HINT ?>)';
+    });
+})();
+</script>
 
 <?php require_once dirname(__DIR__, 2) . '/includes/footer.php'; ?>

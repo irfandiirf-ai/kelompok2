@@ -134,6 +134,32 @@ function getDb(?string &$errorMsg = null): ?PDO
             $conn->exec("ALTER TABLE anggota ADD COLUMN no_induk VARCHAR(20) NULL AFTER nama_anggota, ADD CONSTRAINT uq_anggota_no_induk UNIQUE (no_induk)");
         }
 
+        // UPDATE data anggota uji lama: isi NIM/NIDN/NITK dummy dan sesuaikan golongan
+        // (hanya mahasiswa/dosen/tendik). Hanya menyentuh baris uji yang no_induk-nya masih kosong.
+        $belumInduk = (int) $conn->query("SELECT COUNT(*) FROM anggota WHERE no_induk IS NULL AND email LIKE '%@simulasi.ac.id' AND id_anggota BETWEEN 'AGT001' AND 'AGT008'")->fetchColumn();
+        if ($belumInduk > 0) {
+            $dummyInduk = [
+                // id_anggota => [no_induk, jenis_anggota, kd_fakultas (null = tetap)]
+                'AGT001' => ['0310018501', 'dosen',     null],
+                'AGT002' => ['2503010002', 'mahasiswa', null],
+                'AGT003' => ['2502020003', 'mahasiswa', null],
+                'AGT004' => ['2406150004', 'tendik',    null],
+                'AGT005' => ['2503010005', 'mahasiswa', null],
+                'AGT006' => ['2504050006', 'mahasiswa', null],
+                'AGT007' => ['0312017702', 'dosen',     'FTII'],
+                'AGT008' => ['2605060008', 'mahasiswa', null],
+            ];
+            $upd = $conn->prepare("
+                UPDATE anggota
+                SET no_induk = ?, jenis_anggota = ?, kd_fakultas = COALESCE(?, kd_fakultas)
+                WHERE id_anggota = ? AND no_induk IS NULL AND email LIKE '%@simulasi.ac.id'
+                  AND NOT EXISTS (SELECT 1 FROM (SELECT no_induk FROM anggota WHERE no_induk = ?) AS dup)
+            ");
+            foreach ($dummyInduk as $id => [$nomor, $jenis, $fak]) {
+                $upd->execute([$nomor, $jenis, $fak, $id, $nomor]);
+            }
+        }
+
         $pdo = $conn;
         return $pdo;
     } catch (PDOException $e) {
