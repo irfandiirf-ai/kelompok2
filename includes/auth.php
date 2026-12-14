@@ -172,11 +172,9 @@ function e(?string $str): string
 function jenisAnggotaTerdaftar(): array
 {
     return [
-        'mahasiswa'    => ['label' => 'Mahasiswa S1', 'induk' => 'NIM',  'nama' => 'Nomor Induk Mahasiswa'],
-        'mahasiswa_s2' => ['label' => 'Mahasiswa S2', 'induk' => 'NIM',  'nama' => 'Nomor Induk Mahasiswa'],
-        'mahasiswa_s3' => ['label' => 'Mahasiswa S3', 'induk' => 'NIM',  'nama' => 'Nomor Induk Mahasiswa'],
-        'dosen'        => ['label' => 'Dosen',        'induk' => 'NIDN', 'nama' => 'Nomor Induk Dosen Nasional'],
-        'tendik'       => ['label' => 'Tendik',       'induk' => 'NITK', 'nama' => 'Nomor Induk Tenaga Kependidikan'],
+        'mahasiswa' => ['label' => 'Mahasiswa', 'induk' => 'NIM',  'nama' => 'Nomor Induk Mahasiswa'],
+        'dosen'     => ['label' => 'Dosen',     'induk' => 'NIDN', 'nama' => 'Nomor Induk Dosen Nasional'],
+        'tendik'    => ['label' => 'Tendik',    'induk' => 'NITK', 'nama' => 'Nomor Induk Tenaga Kependidikan'],
     ];
 }
 
@@ -190,7 +188,7 @@ function validasiNoInduk(string $jenis, string $noInduk): ?string
 {
     $daftar = jenisAnggotaTerdaftar();
     if (!isset($daftar[$jenis])) {
-        return 'Keanggotaan hanya untuk Mahasiswa (S1/S2/S3), Dosen, dan Tendik.';
+        return 'Keanggotaan hanya untuk Mahasiswa, Dosen, dan Tendik.';
     }
     $induk = $daftar[$jenis]['induk'];
     if ($noInduk === '') {
@@ -202,7 +200,7 @@ function validasiNoInduk(string $jenis, string $noInduk): ?string
     return null;
 }
 
-/** Nama tampilan golongan, misal mahasiswa_s2 => "Mahasiswa S2". */
+/** Nama tampilan jenis anggota, misal mahasiswa => "Mahasiswa". */
 function labelJenis(?string $jenis): string
 {
     return jenisAnggotaTerdaftar()[$jenis]['label'] ?? ucfirst(str_replace('_', ' ', (string) $jenis));

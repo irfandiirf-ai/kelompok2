@@ -90,7 +90,7 @@ require_once dirname(__DIR__, 2) . '/includes/header.php';
         <div class="text-xs font-medium text-slate-500">Anggota Aktif</div>
         <div class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mt-1"><?= $stats['total_anggota'] ?> Orang</div>
         <div class="text-[11px] sm:text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100">
-            Mahasiswa S1/S2/S3, Dosen, Tendik
+            Mahasiswa, Dosen, Tendik
         </div>
     </div>
 

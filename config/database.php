@@ -160,11 +160,12 @@ function getDb(?string &$errorMsg = null): ?PDO
             }
         }
 
-        // Golongan alumni & tamu dihapus; diganti mahasiswa_s2 & mahasiswa_s3 (tarif_denda tetap 5 baris)
+        // Jenis anggota hanya mahasiswa, dosen, tendik (alumni, tamu, mahasiswa_s2/s3 dihapus)
         $tipeJenis = (string) ($conn->query("SHOW COLUMNS FROM tarif_denda LIKE 'jenis_anggota'")->fetch()['Type'] ?? '');
-        if (str_contains($tipeJenis, "'alumni'") || !str_contains($tipeJenis, "'mahasiswa_s3'")) {
-            $enumSementara = "ENUM('mahasiswa','mahasiswa_s2','mahasiswa_s3','dosen','tendik','alumni','tamu')";
-            $enumFinal     = "ENUM('mahasiswa','mahasiswa_s2','mahasiswa_s3','dosen','tendik')";
+        if (strtolower(str_replace(' ', '', $tipeJenis)) !== "enum('mahasiswa','dosen','tendik')") {
+            $enumSementara = "ENUM('mahasiswa','dosen','tendik','alumni','tamu','mahasiswa_s2','mahasiswa_s3')";
+            $enumFinal     = "ENUM('mahasiswa','dosen','tendik')";
+            $jenisLama     = "('alumni', 'tamu', 'mahasiswa_s2', 'mahasiswa_s3')";
             $adaFk = static fn (): bool => (bool) $conn->query("
                 SELECT 1 FROM information_schema.TABLE_CONSTRAINTS
                 WHERE CONSTRAINT_SCHEMA = DATABASE() AND TABLE_NAME = 'anggota'
@@ -177,14 +178,9 @@ function getDb(?string &$errorMsg = null): ?PDO
             try {
                 $conn->exec("ALTER TABLE tarif_denda MODIFY jenis_anggota {$enumSementara} NOT NULL");
                 $conn->exec("ALTER TABLE anggota MODIFY jenis_anggota {$enumSementara} NOT NULL");
-                $conn->exec("
-                    INSERT IGNORE INTO tarif_denda (jenis_anggota, tarif_per_hari, masa_pinjam_hari, maks_denda) VALUES
-                    ('mahasiswa_s2', 2000.00, 10, 50000.00),
-                    ('mahasiswa_s3', 1500.00, 14, 45000.00)
-                ");
-                // Anggota lama bergolongan alumni/tamu dipindah ke mahasiswa agar tidak ada data yatim
-                $conn->exec("UPDATE anggota SET jenis_anggota = 'mahasiswa' WHERE jenis_anggota IN ('alumni', 'tamu')");
-                $conn->exec("DELETE FROM tarif_denda WHERE jenis_anggota IN ('alumni', 'tamu')");
+                // Anggota lama di luar tiga jenis dipindah ke mahasiswa agar tidak ada data yatim
+                $conn->exec("UPDATE anggota SET jenis_anggota = 'mahasiswa' WHERE jenis_anggota IN {$jenisLama}");
+                $conn->exec("DELETE FROM tarif_denda WHERE jenis_anggota IN {$jenisLama}");
                 $conn->exec("ALTER TABLE tarif_denda MODIFY jenis_anggota {$enumFinal} NOT NULL");
                 $conn->exec("ALTER TABLE anggota MODIFY jenis_anggota {$enumFinal} NOT NULL");
             } finally {
