@@ -31,7 +31,7 @@ SET FOREIGN_KEY_CHECKS = 1;
 
 -- 1. Tabel Inti Master: tarif_denda
 CREATE TABLE tarif_denda (
-    jenis_anggota    ENUM('mahasiswa', 'dosen', 'tendik', 'alumni', 'tamu') NOT NULL,
+    jenis_anggota    ENUM('mahasiswa', 'mahasiswa_s2', 'mahasiswa_s3', 'dosen', 'tendik') NOT NULL,
     tarif_per_hari   DECIMAL(10, 2) NOT NULL,
     masa_pinjam_hari INT            NOT NULL,
     maks_denda       DECIMAL(10, 2) NOT NULL,
@@ -49,7 +49,7 @@ CREATE TABLE anggota (
     email            VARCHAR(100) NOT NULL,
     password_hash    VARCHAR(255) NOT NULL,
     no_telepon       VARCHAR(20)  NULL,
-    jenis_anggota    ENUM('mahasiswa', 'dosen', 'tendik', 'alumni', 'tamu') NOT NULL,
+    jenis_anggota    ENUM('mahasiswa', 'mahasiswa_s2', 'mahasiswa_s3', 'dosen', 'tendik') NOT NULL,
     kd_fakultas      VARCHAR(10)  NOT NULL,
     alamat           VARCHAR(200) NULL,
     tgl_daftar       DATE         NOT NULL,
@@ -186,8 +186,8 @@ INSERT INTO tarif_denda (jenis_anggota, tarif_per_hari, masa_pinjam_hari, maks_d
 ('mahasiswa', 2000.00,  7,  50000.00),
 ('dosen',     1000.00, 14,  50000.00),
 ('tendik',    1500.00, 10,  45000.00),
-('alumni',    3000.00,  7,  75000.00),
-('tamu',      5000.00,  3, 100000.00);
+('mahasiswa_s2', 2000.00, 10,  50000.00),
+('mahasiswa_s3', 1500.00, 14,  45000.00);
 
 -- Password default seluruh anggota uji: anggota123
 INSERT INTO anggota (id_anggota, nama_anggota, no_induk, email, password_hash, no_telepon, jenis_anggota, kd_fakultas, alamat, tgl_daftar, id_perekomendasi) VALUES

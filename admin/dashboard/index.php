@@ -90,7 +90,7 @@ require_once dirname(__DIR__, 2) . '/includes/header.php';
         <div class="text-xs font-medium text-slate-500">Anggota Aktif</div>
         <div class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mt-1"><?= $stats['total_anggota'] ?> Orang</div>
         <div class="text-[11px] sm:text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100">
-            Mahasiswa, Dosen, Tendik, Alumni
+            Mahasiswa S1/S2/S3, Dosen, Tendik
         </div>
     </div>
 
@@ -146,7 +146,7 @@ require_once dirname(__DIR__, 2) . '/includes/header.php';
                             <td class="font-mono-code font-semibold text-slate-900 whitespace-nowrap"><?= e($row['id_pinjam']) ?></td>
                             <td>
                                 <div class="font-semibold text-slate-900"><?= e($row['nama_anggota']) ?></div>
-                                <div class="text-xs text-slate-500 capitalize"><?= e($row['jenis_anggota']) ?> &middot; <?= e($row['id_anggota']) ?></div>
+                                <div class="text-xs text-slate-500 "><?= e(labelJenis($row['jenis_anggota'])) ?> &middot; <?= e($row['id_anggota']) ?></div>
                             </td>
                             <td>
                                 <div class="font-medium text-slate-800"><?= e($row['judul_buku']) ?></div>

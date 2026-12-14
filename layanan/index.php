@@ -41,7 +41,7 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
             <span class="inst-badge inst-badge-navy">1 &middot; Akun Anggota</span>
             <h2 class="text-sm font-bold text-[#0b1b3d] pt-1">Daftar Keanggotaan</h2>
             <p class="text-xs text-[#7b8798] leading-relaxed">
-                Pendaftaran mandiri hanya untuk <code class="font-mono-code">mahasiswa</code> (wajib NIM), <code class="font-mono-code">dosen</code> (wajib NIDN), dan <code class="font-mono-code">tendik</code> (wajib NITK) untuk mendapatkan nomor <code class="font-mono-code">id_anggota</code>.
+                Pendaftaran mandiri hanya untuk mahasiswa S1/S2/S3 (<code class="font-mono-code">mahasiswa</code>, <code class="font-mono-code">mahasiswa_s2</code>, <code class="font-mono-code">mahasiswa_s3</code>, wajib NIM), <code class="font-mono-code">dosen</code> (wajib NIDN), dan <code class="font-mono-code">tendik</code> (wajib NITK) untuk mendapatkan nomor <code class="font-mono-code">id_anggota</code>.
             </p>
         </div>
         <div class="bb-card p-5 space-y-2">
@@ -79,7 +79,7 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
                     <tbody>
                         <?php foreach ($aturanTarif as $tr): ?>
                             <tr>
-                                <td class="font-semibold capitalize text-[#0b1b3d]"><?= e($tr['jenis_anggota']) ?></td>
+                                <td class="font-semibold text-[#0b1b3d]"><?= e(labelJenis($tr['jenis_anggota'])) ?></td>
                                 <td><?= (int) $tr['masa_pinjam_hari'] ?> hari</td>
                                 <td class="font-mono-code"><?= formatRupiah($tr['tarif_per_hari']) ?></td>
                                 <td class="font-mono-code text-[#7b8798]"><?= formatRupiah($tr['maks_denda']) ?></td>
