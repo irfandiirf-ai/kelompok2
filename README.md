@@ -18,7 +18,8 @@ sbd-kelompok2/
 │   └── database.php              # Koneksi PDO & parser .env
 ├── database/
 │   ├── SBD3F_Kelompok2_Praktikum_Perpustakaan.sql   # Skrip resmi OLU UHAMKA (Q1-Q20)
-│   └── database_hosting.sql                         # Skrip impor khusus Shared Hosting
+│   ├── database_hosting.sql                         # Skrip impor khusus Shared Hosting
+│   └── tambah_buku_asli.sql                         # Tambahan 20 buku asli untuk database yang sudah berjalan
 ├── includes/                     # Komponen layout, otentikasi, & cover buku 3D
 ├── beranda/index.php             # Halaman Jelajahi Pengunjung (3-kolom BookBase)
 ├── katalog/index.php             # Halaman Katalog Buku & Peminjaman
