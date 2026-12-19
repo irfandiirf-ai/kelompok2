@@ -583,10 +583,19 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; }
 .bb-about-feature-no { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: var(--navy); }
 .bb-about-feature h3 { margin: 6px 0 6px; font-size: 15px; font-weight: 700; color: var(--navy-deep); }
 .bb-about-feature p { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
-.bb-about-stack { display: flex; flex-wrap: wrap; gap: 12px; }
-.bb-about-stack li { display: flex; flex-direction: column; gap: 2px; min-width: 200px; padding: 14px 18px; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--sun); border-radius: 12px; }
-.bb-about-stack strong { color: var(--navy-deep); font-size: 14px; }
-.bb-about-stack span { color: var(--muted); font-size: 12.5px; }
+.bb-about-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.bb-about-steps li { display: flex; align-items: flex-start; gap: 14px; padding: 18px 20px; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--sun); border-radius: 14px; }
+.bb-about-step-no { flex-shrink: 0; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--navy); color: var(--sun); font-family: 'Bitter', serif; font-weight: 700; }
+.bb-about-steps strong { display: block; color: var(--navy-deep); font-size: 14.5px; }
+.bb-about-steps li > div > span { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.bb-about-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 36px; padding: 28px 32px; border-radius: 20px; background: var(--navy); color: white; }
+.bb-about-cta h2 { color: white; font-size: 22px; }
+.bb-about-cta p { margin-top: 4px; color: rgba(255,255,255,.82); }
+.bb-about-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.bb-about-cta-primary { background: var(--sun); color: var(--navy-deep); border-color: var(--sun); }
+.bb-about-cta-primary:hover { filter: brightness(.96); }
+.bb-about-cta-secondary { background: transparent; color: white; border: 1px solid rgba(255,255,255,.55); }
+.bb-about-cta-secondary:hover { background: rgba(255,255,255,.1); }
 .bb-about-team { margin: 0; }
 
 @media (min-width: 768px) and (max-width: 1023.98px) {
@@ -611,7 +620,10 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; }
     .bb-about-hero h1 { font-size: 28px; }
     .bb-about-hero p { font-size: 14px; }
     .bb-about-features { grid-template-columns: 1fr; gap: 12px; }
-    .bb-about-stack li { flex: 1 1 100%; }
+    .bb-about-steps { grid-template-columns: 1fr; gap: 12px; }
+    .bb-about-cta { padding: 22px 18px; }
+    .bb-about-cta-actions, .bb-about-cta-actions .inst-btn { width: 100%; }
+    .bb-about-cta-actions .inst-btn { justify-content: center; }
     .bb-about-team { margin: 0; }
 }
 
