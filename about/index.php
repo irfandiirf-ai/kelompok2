@@ -1,18 +1,9 @@
 <?php
 require_once dirname(__DIR__) . '/includes/auth.php';
+require_once dirname(__DIR__) . '/includes/team.php';
 
-/**
- * Data tim di balik BookBase.
- * - peran     : jabatan dalam proyek website
- * - portfolio : tautan portfolio (GitHub, LinkedIn, situs pribadi, dll). Kosongkan bila belum ada.
- */
-$teamMembers = [
-    ['nama' => 'Putri Ramadhan',   'peran' => 'Tech Lead',              'foto' => 'foto_team/putri.png',    'portfolio' => ''],
-    ['nama' => 'Irfandi Abdillah', 'peran' => 'Back End Developer',     'foto' => 'foto_team/Irfandi.webp', 'portfolio' => 'https://about.irfdesign.com'],
-    ['nama' => 'Wildan Malaki',    'peran' => 'Front-end Developer',    'foto' => 'foto_team/wildan.jpg',   'portfolio' => ''],
-    ['nama' => 'Fathimah Ismaili', 'peran' => 'Presentation Outlining', 'foto' => 'foto_team/Fathimah.jpeg', 'portfolio' => ''],
-    ['nama' => 'Gerald',           'peran' => 'Brainstorming',          'foto' => null,                     'portfolio' => ''],
-];
+// Data tim dikelola admin lewat Dashboard Admin > Tim BookBase (includes/team.php)
+$teamMembers = teamLoadMembers();
 
 $layanan = [
     ['judul' => 'Cari koleksi kapan saja', 'isi' => 'Telusuri buku berdasarkan judul, penulis, atau kategori dari HP maupun laptop, 24 jam sehari.'],
@@ -101,7 +92,7 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
                     <?php if (!empty($member['foto'])): ?>
                         <img class="bb-team-photo" src="<?= url($member['foto']) ?>" alt="Foto <?= e($member['nama']) ?>">
                     <?php else: ?>
-                        <div class="bb-team-avatar"><?= e(strtoupper(substr($member['nama'], 0, 1))) ?></div>
+                        <div class="bb-team-avatar"><?= e(mb_strtoupper(mb_substr($member['nama'], 0, 1))) ?></div>
                     <?php endif; ?>
                     <div class="bb-team-info">
                         <strong><?= e($member['nama']) ?></strong>
