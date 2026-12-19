@@ -29,3 +29,9 @@ presentasi/
 # Aset referensi desain dan berkas sumber yang tidak dipakai runtime
 Paket-Referensi-Mockup-BookBase/
 foto_team/foto_putri.pdf
+
+# Data tim hasil edit admin & foto unggahan (tidak ditimpa saat deploy)
+data/tim.json
+data/tim.json.tmp
+foto_team/uploads/*
+!foto_team/uploads/.htaccess
