@@ -8,7 +8,7 @@ require_once dirname(__DIR__) . '/includes/auth.php';
  */
 $teamMembers = [
     ['nama' => 'Putri Ramadhan',   'peran' => 'Tech Lead',              'foto' => 'foto_team/putri.png',    'portfolio' => ''],
-    ['nama' => 'Irfandi Abdillah', 'peran' => 'Back End Developer',     'foto' => 'foto_team/Irfandi.webp', 'portfolio' => ''],
+    ['nama' => 'Irfandi Abdillah', 'peran' => 'Back End Developer',     'foto' => 'foto_team/Irfandi.webp', 'portfolio' => 'https://about.irfdesign.com'],
     ['nama' => 'Wildan Malaki',    'peran' => 'Front-end Developer',    'foto' => 'foto_team/wildan.jpg',   'portfolio' => ''],
     ['nama' => 'Fathimah Ismaili', 'peran' => 'Presentation Outlining', 'foto' => 'foto_team/Fathimah.jpeg', 'portfolio' => ''],
     ['nama' => 'Gerald',           'peran' => 'Brainstorming',          'foto' => null,                     'portfolio' => ''],
