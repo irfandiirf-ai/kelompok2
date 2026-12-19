@@ -9,7 +9,7 @@
     <!-- MOBILE ADMIN BOTTOM NAVIGATION BAR (< 1024px) -->
     <?php
     $adminNavNow = $activeNav ?? '';
-    $isAdminMoreActive = in_array($adminNavNow, ['arsip', 'praktikum'], true);
+    $isAdminMoreActive = in_array($adminNavNow, ['arsip', 'praktikum', 'tim'], true);
     ?>
     <nav class="bb-bottom-nav lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-[#e5eaf2] shadow-[0_-6px_24px_rgba(11,27,61,0.06)] px-1.5 pt-1.5 pb-2" aria-label="Navigasi admin mobile">
         <div class="bb-bottom-nav-grid grid grid-cols-5 items-center max-w-[560px] mx-auto gap-0.5">
@@ -108,6 +108,16 @@
                     </svg>
                 </span>
                 <span class="flex-1">Arsip &amp; Jadwal Piket</span>
+                <svg class="w-4 h-4 text-[#94a3b8] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+
+            <a href="<?= url('admin/tim/') ?>" class="bb-sheet-row flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-[13.5px] transition <?= $adminNavNow === 'tim' ? 'active bg-[#eef4ff] text-[#0061ff] font-semibold' : 'text-[#0b1b3d] font-medium hover:bg-[#f4f7fc]' ?>">
+                <span class="bb-sheet-row-icon w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 <?= $adminNavNow === 'tim' ? 'bg-[#0061ff] text-white' : 'bg-[#f4f7fc] text-[#7b8798]' ?>">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
+                    </svg>
+                </span>
+                <span class="flex-1">Tim BookBase (Halaman Tentang)</span>
                 <svg class="w-4 h-4 text-[#94a3b8] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
             </a>
 

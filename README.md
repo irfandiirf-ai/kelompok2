@@ -20,6 +20,7 @@ sbd-kelompok2/
 │   ├── SBD3F_Kelompok2_Praktikum_Perpustakaan.sql   # Skrip resmi OLU UHAMKA (Q1-Q20)
 │   └── database_hosting.sql                         # Skrip impor khusus Shared Hosting
 ├── includes/                     # Komponen layout, otentikasi, & cover buku 3D
+├── data/                         # Data tim hasil edit admin (tim.json, tidak di-commit)
 ├── beranda/index.php             # Halaman Jelajahi Pengunjung (3-kolom BookBase)
 ├── katalog/index.php             # Halaman Katalog Buku & Peminjaman
 ├── layanan/index.php             # Halaman Prosedur & Tarif Denda
@@ -38,6 +39,7 @@ sbd-kelompok2/
     ├── buku/index.php            # CRUD Katalog Buku & Eksemplar
     ├── anggota/index.php         # CRUD Anggota & Tarif Denda
     ├── arsip/index.php           # Log Arsip Trigger (Q19) & Jadwal Piket
+    ├── tim/index.php             # Kelola profil Tim BookBase (halaman Tentang)
     └── query/index.php           # Verifikasi Interaktif Query Q1–Q20
 ```
 
