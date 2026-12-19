@@ -13,7 +13,7 @@ sbd-kelompok2/
 │   ├── css/style.css             # Sistem desain BookBase
 │   ├── js/motion.js              # Motion aksesibel berbasis IntersectionObserver
 │   └── img/ftii-uhamka.webp      # Logo FTII UHAMKA
-├── foto_team/                    # Foto anggota tim untuk halaman beranda
+├── foto_team/                    # Foto anggota tim untuk halaman About
 ├── config/
 │   └── database.php              # Koneksi PDO & parser .env
 ├── database/
@@ -23,6 +23,7 @@ sbd-kelompok2/
 ├── beranda/index.php             # Halaman Jelajahi Pengunjung (3-kolom BookBase)
 ├── katalog/index.php             # Halaman Katalog Buku & Peminjaman
 ├── layanan/index.php             # Halaman Prosedur & Tarif Denda
+├── about/index.php               # Halaman Tentang BookBase & Tim Pengembang
 ├── login/index.php               # Halaman Login (Anggota & Petugas Admin)
 ├── daftar/index.php              # Halaman Registrasi Akun Anggota Baru
 ├── logout/index.php              # Proses Logout
