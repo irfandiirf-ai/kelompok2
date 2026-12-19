@@ -565,6 +565,38 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; }
 .bb-team-avatar { width: 230px; max-width: 100%; height: 230px; margin: 0 auto 0; display:flex; align-items:center; justify-content:center; border: 10px solid var(--paper); border-radius:10px; background:var(--navy); color:var(--sun); font-family:'Bitter',serif; font-size:64px; }
 .bb-team-info { min-height: 70px; display: flex; flex-direction: column; justify-content: center; margin-top: 8px; padding: 10px 6px 4px; border-top: 3px solid var(--sun); }
 .bb-team-card strong { color: var(--navy-deep); }.bb-team-card span { color: var(--muted); font-size:12px; }
+.bb-team-link { display: inline-flex; align-self: center; margin-top: 8px; padding: 5px 12px; border-radius: 999px; background: var(--navy); color: white; font-size: 12px; font-weight: 600; text-decoration: none; transition: background var(--dur-fast) var(--ease); }
+.bb-team-link:hover { background: var(--navy-deep); }
+.bb-team-link:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.bb-team-card span.bb-team-link.is-empty { background: var(--field-bg); color: var(--muted); font-weight: 500; font-size: 11.5px; border: 1px dashed var(--line); }
+
+/* Halaman About */
+.bb-about-page { width: 100%; max-width: 1312px; margin: 0 auto; padding: 40px 40px 56px; }
+.bb-about-hero { max-width: 760px; margin-bottom: 36px; }
+.bb-about-hero h1 { margin: 6px 0 14px; font-size: 38px; line-height: 1.1; color: var(--navy-deep); }
+.bb-about-hero p { color: var(--muted-2); font-size: 16px; line-height: 1.7; }
+.bb-about-hero p + p { margin-top: 10px; }
+.bb-about-section { margin-bottom: 36px; }
+.bb-about-section h2 { margin-bottom: 16px; font-size: 22px; color: var(--navy-deep); }
+.bb-about-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.bb-about-feature { padding: 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; }
+.bb-about-feature-no { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: var(--navy); }
+.bb-about-feature h3 { margin: 6px 0 6px; font-size: 15px; font-weight: 700; color: var(--navy-deep); }
+.bb-about-feature p { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+.bb-about-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.bb-about-steps li { display: flex; align-items: flex-start; gap: 14px; padding: 18px 20px; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--sun); border-radius: 14px; }
+.bb-about-step-no { flex-shrink: 0; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--navy); color: var(--sun); font-family: 'Bitter', serif; font-weight: 700; }
+.bb-about-steps strong { display: block; color: var(--navy-deep); font-size: 14.5px; }
+.bb-about-steps li > div > span { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.bb-about-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 36px; padding: 28px 32px; border-radius: 20px; background: var(--navy); color: white; }
+.bb-about-cta h2 { color: white; font-size: 22px; }
+.bb-about-cta p { margin-top: 4px; color: rgba(255,255,255,.82); }
+.bb-about-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.bb-about-cta-primary { background: var(--sun); color: var(--navy-deep); border-color: var(--sun); }
+.bb-about-cta-primary:hover { filter: brightness(.96); }
+.bb-about-cta-secondary { background: transparent; color: white; border: 1px solid rgba(255,255,255,.55); }
+.bb-about-cta-secondary:hover { background: rgba(255,255,255,.1); }
+.bb-about-team { margin: 0; }
 
 @media (min-width: 768px) and (max-width: 1023.98px) {
     .bb-team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -584,6 +616,19 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; }
     .bb-team-photo, .bb-team-avatar { height: 180px; }
     .bb-team-avatar { font-size: 48px; }
     .bb-team-card:last-child { grid-column:1 / -1; max-width: 50%; width: 50%; justify-self: center; }
+    .bb-about-page { padding: 24px 16px 32px; }
+    .bb-about-hero h1 { font-size: 28px; }
+    .bb-about-hero p { font-size: 14px; }
+    .bb-about-features { grid-template-columns: 1fr; gap: 12px; }
+    .bb-about-steps { grid-template-columns: 1fr; gap: 12px; }
+    .bb-about-cta { padding: 22px 18px; }
+    .bb-about-cta-actions, .bb-about-cta-actions .inst-btn { width: 100%; }
+    .bb-about-cta-actions .inst-btn { justify-content: center; }
+    .bb-about-team { margin: 0; }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+    .bb-about-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .bb-login-page {
