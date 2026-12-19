@@ -4,7 +4,7 @@
     <!-- MOBILE BOTTOM NAVIGATION BAR (< 1024px) -->
     <?php
     $navNow = $activePublicNav ?? '';
-    $isAccountSheetActive = in_array($navNow, ['profil', 'layanan'], true);
+    $isAccountSheetActive = in_array($navNow, ['profil', 'layanan', 'about'], true);
     ?>
     <nav class="bb-bottom-nav lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-[#e5eaf2] shadow-[0_-6px_24px_rgba(11,27,61,0.06)] px-1.5 pt-1.5 pb-2" aria-label="Navigasi utama mobile">
         <div class="bb-bottom-nav-grid grid grid-cols-5 items-center max-w-[560px] mx-auto gap-0.5">
@@ -139,6 +139,16 @@
                     </svg>
                 </span>
                 <span class="flex-1">Tarif Denda &amp; Jadwal Layanan</span>
+                <svg class="w-4 h-4 text-[#94a3b8] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+
+            <a href="<?= url('about/') ?>" class="bb-sheet-row flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-[13.5px] transition <?= $navNow === 'about' ? 'active bg-[#eef4ff] text-[#0061ff] font-semibold' : 'text-[#0b1b3d] font-medium hover:bg-[#f4f7fc]' ?>">
+                <span class="bb-sheet-row-icon w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 <?= $navNow === 'about' ? 'bg-[#0061ff] text-white' : 'bg-[#f4f7fc] text-[#7b8798]' ?>">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+                    </svg>
+                </span>
+                <span class="flex-1">Tentang BookBase &amp; Tim</span>
                 <svg class="w-4 h-4 text-[#94a3b8] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
             </a>
 

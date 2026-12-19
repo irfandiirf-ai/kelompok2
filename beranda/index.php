@@ -225,34 +225,6 @@ require_once dirname(__DIR__) . '/includes/public_header.php';
 
     </div>
 
-    <?php
-    $teamMembers = [
-        ['nama' => 'Wildan Malaki', 'peran' => 'Front-end Developer', 'foto' => 'foto_team/wildan.jpg'],
-        ['nama' => 'Irfandi Abdillah', 'peran' => 'Back End Developer', 'foto' => 'foto_team/Irfandi.webp'],
-        ['nama' => 'Putri Ramadhan', 'peran' => 'Tech Lead', 'foto' => 'foto_team/putri.png'],
-        ['nama' => 'Fathimah Ismaili', 'peran' => 'Presentation Outlining', 'foto' => 'foto_team/Fathimah.jpeg'],
-        ['nama' => 'Gerald', 'peran' => 'Brainstorming', 'foto' => null],
-    ];
-    ?>
-    <section class="bb-team-section" data-reveal>
-        <h2>Orang-orang di balik BookBase</h2>
-        <p>Kelompok 2, Kelas 3F Teknik Informatika</p>
-        <div class="bb-team-grid">
-            <?php foreach ($teamMembers as $member): ?>
-                <article class="bb-team-card">
-                    <?php if (!empty($member['foto'])): ?>
-                        <img class="bb-team-photo" src="<?= url($member['foto']) ?>" alt="Foto <?= e($member['nama']) ?>">
-                    <?php else: ?>
-                        <div class="bb-team-avatar"><?= e(strtoupper(substr($member['nama'], 0, 1))) ?></div>
-                    <?php endif; ?>
-                    <div class="bb-team-info">
-                        <strong><?= e($member['nama']) ?></strong>
-                        <span><?= e($member['peran']) ?></span>
-                    </div>
-                </article>
-            <?php endforeach; ?>
-        </div>
-    </section>
     </div>
 
     <!-- RIGHT DARK-NAVY BOOK INSPECTOR PANEL (Desktop: Sidebar Kanan, Mobile/Tablet: Slide-Up Bottom Sheet) -->
